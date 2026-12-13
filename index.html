@@ -414,14 +414,6 @@
         padding: 4px;
         box-shadow: 0 0 60px #41e7ff32;
       }
-      .portrait img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 32%;
-        border-radius: 50%;
-        border: 6px solid #0c1626;
-      }
       .portrait:before {
         content: "";
         position: absolute;
@@ -592,8 +584,7 @@
         padding: 0;
         margin: 0;
         width: 46%;
-        aspect-ratio: 324/401;
-        max-height: 99%;
+        aspect-ratio: 1294 / 1600;
         filter: drop-shadow(0 0 3px #ff173f) drop-shadow(0 0 24px #f00028);
       }
       .portrait:before {
@@ -603,44 +594,7 @@
         z-index: -1;
       }
       .portrait img {
-        border: 0;
-        border-radius: 0;
-        object-fit: fill;
-        clip-path: polygon(
-          0 92%,
-          3% 73%,
-          7% 61%,
-          33% 52%,
-          38% 48%,
-          35% 43%,
-          34% 39%,
-          31.5% 38%,
-          29% 31%,
-          30% 29%,
-          32.5% 30%,
-          32% 18%,
-          33% 14%,
-          36% 10%,
-          40% 8%,
-          47% 6%,
-          52% 6%,
-          58% 7%,
-          64% 10%,
-          67.5% 15%,
-          67% 30%,
-          70% 29.5%,
-          71% 31%,
-          68% 38%,
-          65% 39%,
-          61% 47%,
-          65% 51%,
-          92% 60%,
-          100% 87%,
-          100% 100%,
-          0 100%
-        );
         filter: saturate(0.8) contrast(1.1);
-        mask-image: linear-gradient(black 82%, transparent);
       }
       h1,
       h2 {
@@ -853,7 +807,6 @@
       }
       .intro .portrait {
         animation: none;
-        max-height: 96%;
         width: min(51%, 72vh);
       }
       .intro > :not(.portrait) {
@@ -999,27 +952,6 @@
         box-shadow: 0 20px 60px #0009;
         transform: perspective(700px) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, -7deg));
         transition: transform 0.4s;
-      }
-      .badge img {
-        display: block;
-        width: 100%;
-        clip-path: polygon(
-          0 100%,
-          7% 61%,
-          38% 48%,
-          34% 39%,
-          29% 31%,
-          32% 29%,
-          32% 14%,
-          47% 5%,
-          60% 6%,
-          68% 14%,
-          67% 29%,
-          71% 30%,
-          61% 47%,
-          92% 60%,
-          100% 100%
-        );
       }
       .badge:before {
         content: "";
@@ -1274,57 +1206,59 @@
         width: min(49%, 69svh);
         inset: auto 0 0 auto;
       }
+      /* Both portraits use the same outline, scaled to the original photo. */
       .portrait img,
       .badge img {
-        clip-path: polygon(
-          0 92%,
-          3% 73%,
-          6.9% 61%,
-          8.6% 59.5%,
-          33.5% 52.3%,
-          37.8% 48.4%,
-          36.1% 44.4%,
-          34.8% 39.2%,
-          32.4% 38.6%,
-          30.7% 36.5%,
-          29.3% 31.9%,
-          29.9% 29.6%,
-          31.3% 29%,
-          32.6% 30%,
-          31.9% 21%,
-          32.3% 16.7%,
-          33.2% 13.6%,
-          36.2% 10.7%,
-          39.7% 9.1%,
-          41% 7.1%,
-          45.7% 6.6%,
-          48.4% 5.7%,
-          52% 6.1%,
-          55.6% 6.8%,
-          58.6% 6.5%,
-          62.2% 9%,
-          64.9% 10.4%,
-          67.3% 13.5%,
-          67.6% 15.7%,
-          66.8% 17.5%,
-          67.7% 22.2%,
-          67% 30%,
-          68.6% 29%,
-          70.2% 29.4%,
-          70.8% 31%,
-          70% 34.8%,
-          68.1% 38%,
-          65.8% 39.3%,
-          63.8% 43.9%,
-          61.4% 47%,
-          64% 50.7%,
-          66.9% 52%,
-          91.8% 59.4%,
-          93.5% 64.9%,
-          100% 87%,
-          100% 100%,
-          0 100%
-        );
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1294 / 1600;
+        object-fit: contain;
+        --portrait-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1294 1600' preserveAspectRatio='none'%3E\
+          %3Cdefs%3E\
+          %3ClinearGradient id='fade' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='1600'%3E\
+          %3Cstop offset='0.81' stop-color='white'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='0'/%3E\
+          %3C/linearGradient%3E\
+          %3Cfilter id='edge' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='1.75'/%3E%3C/filter%3E\
+          %3C/defs%3E\
+          %3Cpath filter='url(%23edge)' fill='url(%23fade)' d='\
+          M 0 1492\
+          C 13 1443 9 1404 16 1355 C 23 1305 39 1265 40 1228\
+          C 42 1190 57 1158 62 1118 C 67 1097 77 1077 82 1055\
+          C 85 1014 83 974 113 963\
+          C 163 941 212 930 257 911\
+          C 311 882 376 857 424 841\
+          C 430 839 434 829 445 820 Q 473 796 489 770\
+          Q 498 760 495 730\
+          C 477 702 461 669 452 631 Q 451 624 445 624\
+          C 422 626 411 617 409 602 C 407 573 397 549 387 525\
+          C 380 510 378 482 386 473 Q 395 459 420 473 Q 426 477 425 470\
+          C 420 442 416 423 417 394 C 418 373 412 353 416 333\
+          C 419 318 411 308 416 284 Q 416 277 419 263\
+          C 420 253 425 249 426 239 Q 429 225 439 209\
+          C 443 200 448 190 459 184 Q 464 180 465 172\
+          C 471 154 503 147 519 132 Q 527 122 536 114\
+          C 546 108 562 111 578 107 Q 601 100 615 96\
+          C 629 94 640 96 654 95 C 669 96 687 106 704 108\
+          C 721 112 729 104 742 109 C 756 112 769 128 783 132\
+          C 806 138 811 144 825 158 Q 827 163 838 170\
+          C 859 183 873 219 872 238\
+          C 873 255 864 265 862 276 Q 861 279 868 285\
+          C 884 299 878 344 876 366 C 873 397 868 426 866 454\
+          Q 864 466 864 476 Q 864 480 870 477\
+          C 881 471 900 468 906 477 C 915 490 912 511 906 527\
+          Q 897 548 890 567 C 881 591 885 601 878 612\
+          C 868 628 857 626 841 623 Q 836 622 835 629\
+          C 824 665 816 692 795 724 Q 792 728 792 737\
+          Q 791 759 797 765 Q 807 774 818 790\
+          C 837 807 852 825 875 838\
+          C 943 860 982 872 1043 898 C 1088 915 1139 927 1180 953\
+          C 1204 965 1205 997 1210 1039 C 1212 1060 1236 1099 1234 1154\
+          C 1246 1194 1254 1214 1254 1256 C 1259 1294 1280 1314 1281 1383\
+          Q 1285 1436 1294 1468 L 1294 1600 H 0 Z\
+          '/%3E%3C/svg%3E");
+        -webkit-mask: var(--portrait-mask) center / 100% 100% no-repeat;
+        mask: var(--portrait-mask) center / 100% 100% no-repeat;
       }
       #about {
         position: relative;
@@ -1390,9 +1324,6 @@
             no-repeat,
           linear-gradient(51deg, transparent 48.8%, #ad7a89 49.5%, transparent 50.2%) right top / 51% 100%
             no-repeat;
-      }
-      .badge img {
-        mask-image: linear-gradient(#000 80%, transparent);
       }
       .badge small {
         display: block;
