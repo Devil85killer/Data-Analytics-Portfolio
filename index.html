@@ -1,1364 +1,4400 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogesh Sahu | Data Analyst Portfolio</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#09080f" />
+    <meta
+      name="description"
+      content="Jogesh Sahu, data analyst in Bengaluru. Explore credit risk analytics, Power BI dashboards and seven data projects."
+    />
+    <title>Jogesh Sahu — Data Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Page styling and responsive breakpoints -->
     <style>
-        :root {
-            --bg-main: #0a0f1d;
-            --bg-card: rgba(21, 29, 56, 0.7);
-            --bg-card-hover: rgba(26, 35, 66, 0.9);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent-cyan: #00FFFF;
-            --accent-purple: #8956ff;
-            --border-color: rgba(34, 43, 73, 0.8);
-            --success-green: #10b981;
-            --nav-bg: rgba(10, 15, 29, 0.95);
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 92px;
+        --accent: #64f4d4;
+        --line: #263342;
+      }
+      body {
+        margin: 0;
+        background: #080e18;
+        color: #f3f7ff;
+        font:
+          16px/1.6 Arial,
+          sans-serif;
+      }
+      main,
+      nav > div,
+      .intro {
+        width: min(88%, 1160px);
+        margin: auto;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.25s;
+      }
+      a:hover {
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        background: #080e18eb;
+        backdrop-filter: blur(14px);
+        z-index: 5;
+        border-bottom: 1px solid var(--line);
+      }
+      nav > div,
+      .status,
+      .actions,
+      .exp-header,
+      .project-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      nav > div {
+        height: 76px;
+        gap: 36px;
+        font-size: 14px;
+      }
+      .logo {
+        font: bold 30px Arial;
+        letter-spacing: -2px;
+        margin-right: auto;
+      }
+      span,
+      small,
+      .exp-company,
+      li::marker,
+      strong {
+        color: var(--accent);
+      }
+      .contact,
+      .primary,
+      .btn {
+        border: 1px solid #415163;
+        border-radius: 9px;
+        padding: 12px 20px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .primary,
+      .btn-primary,
+      .primary:hover,
+      .btn-primary:hover {
+        background: var(--accent);
+        color: #041b20;
+        border-color: transparent;
+      }
+      .primary:hover,
+      .btn-primary:hover {
+        box-shadow: 0 7px 30px #64f4d433;
+      }
+      nav .contact {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+      header {
+        position: relative;
+        isolation: isolate;
+        background: radial-gradient(ellipse at 75% 55%, #162343, transparent 52%);
+        overflow: hidden;
+      }
+      canvas {
+        position: absolute;
+        right: 0;
+        height: 100%;
+        width: 60%;
+        z-index: -1;
+        mask-image: linear-gradient(90deg, transparent, #000 27%);
+      }
+      .intro {
+        padding: clamp(65px, 7vw, 112px) 0;
+        animation: enter 0.8s both;
+      }
+      .face {
+        width: 54px;
+        height: 54px;
+        background-size: 1418px auto;
+        background-position: -678px -82px;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+      .face img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .status {
+        font-size: 14px;
+        color: #ccd7e6;
+        gap: 10px;
+      }
+      i {
+        background: var(--accent);
+        width: 7px;
+        height: 7px;
+        border-radius: 100%;
+        margin-left: 7px;
+        box-shadow: 0 0 11px #50ffdd;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(54px, 7.2vw, 104px);
+        margin: 24px 0 9px;
+        letter-spacing: -0.068em;
+      }
+      h2 {
+        font-size: clamp(36px, 4vw, 55px);
+        margin: 10px 0 36px;
+      }
+      header h2 {
+        font-size: clamp(29px, 3vw, 44px);
+        color: var(--accent);
+        margin: 0;
+        font-weight: 500;
+      }
+      p,
+      li,
+      .brief-item,
+      .impact-box {
+        color: #afbdd0;
+      }
+      .intro p {
+        max-width: min(46%, 490px);
+        font-size: 18px;
+        margin: 22px 0 32px;
+      }
+      aside,
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      aside {
+        border-block: 1px solid var(--line);
+        padding: 32px 0;
+      }
+      aside div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        color: #b7c6d6;
+        font-size: 15px;
+      }
+      aside div + div {
+        border-left: 1px solid var(--line);
+      }
+      aside b {
+        color: white;
+        font-size: 38px;
+        line-height: 1.15;
+        letter-spacing: -2px;
+      }
+      section,
+      footer {
+        padding-top: 88px;
+      }
+      small {
+        font: 13px monospace;
+        letter-spacing: 2px;
+      }
+      .project-card,
+      .experience-card,
+      .skills-grid {
+        background: #101a29;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 28px;
+      }
+      .project-card {
+        display: grid;
+        grid-template-columns: 42% 58%;
+        transition: border-color 0.3s;
+      }
+      .project-card:hover {
+        border-color: #557788;
+      }
+      .project-visual {
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at top left, #204b58, #1c2546);
+        padding: 7%;
+        position: relative;
+      }
+      .project-visual img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: contain;
+        transition: 0.4s;
+        filter: drop-shadow(0 16px 18px #02081366);
+      }
+      .project-visual:hover img {
+        transform: scale(1.035);
+      }
+      .project-content,
+      .experience-card,
+      .skills-grid {
+        padding: clamp(22px, 3vw, 44px);
+      }
+      h3 {
+        font-size: 30px;
+      }
+      .meta-strip {
+        margin: 20px 0;
+      }
+      .meta-strip span,
+      strong {
+        display: block;
+        font-size: 14px;
+      }
+      .meta-strip span {
+        color: #bac7e3;
+      }
+      .brief-item,
+      .impact-box {
+        margin: 15px 0;
+        font-size: 15px;
+      }
+      .project-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .btn {
+        font-size: 13px;
+        padding: 9px 12px;
+      }
+      .exp-header {
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      li {
+        margin: 10px 0;
+      }
+      .skills-grid {
+        gap: 25px;
+      }
+      .skill-item span {
+        margin-right: 8px;
+      }
+      footer {
+        padding-bottom: 70px;
+      }
+      footer a {
+        margin: 0 24px 12px 0;
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
         }
-
-        body { 
-            font-family: 'Inter', sans-serif; 
-            margin: 0; 
-            padding: 0; 
-            background-color: var(--bg-main);
-            color: var(--text-main); 
-            line-height: 1.6;
-            padding-top: 70px;
-        }
-
-        /* Navbar */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: var(--nav-bg);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 40px;
-            box-sizing: border-box;
-        }
-
-        .nav-logo {
-            font-weight: 800;
-            font-size: 1.2em;
-            color: var(--text-main);
-            text-decoration: none;
-        }
-        
-        /* Hero Section */
-        header { 
-            padding: 80px 20px 60px; 
-            text-align: center; 
-            background: radial-gradient(circle at top center, #151d38 0%, var(--bg-main) 100%);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .status-badge {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--success-green);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: 600;
-            margin-bottom: 25px;
-            border: 1px solid rgba(16, 185, 129, 0.2);
-        }
-
-        .profile-pic-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--accent-purple);
-            box-shadow: 0 0 25px rgba(137, 86, 255, 0.4);
-        }
-
-        header h1 { 
-            margin: 0 0 5px 0;
-            font-size: 3.8em;
-            font-weight: 900; 
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1.5px;
-        }
-
-        header p.title {
-            font-size: 1.2em;
-            color: var(--text-muted);
-            font-weight: 500;
-            margin: 0 0 25px 0;
-        }
-
-        /* High-Impact Metrics */
-        .hero-metrics {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .metric-pill {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border-color);
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.9em;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .metric-pill span {
-            color: var(--accent-cyan);
-        }
-
-        /* Hero Buttons */
-        .hero-btns {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95em;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            text-align: center;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: linear-gradient(90deg, #16aee8, #5345ff);
-            color: white;
-            border: none;
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 4px 15px rgba(83, 69, 255, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent-cyan);
-            color: var(--accent-cyan);
-        }
-
-        .btn-sm {
-            padding: 8px 16px;
-            font-size: 0.85em;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
-
-        .section-title { 
-            color: var(--text-main);
-            font-size: 2.2em;
-            text-align: center; 
-            margin-bottom: 40px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        /* What I Can Do Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            background: var(--bg-card);
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 60px;
-        }
-
-        .skill-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .skill-item span {
-            color: var(--success-green);
-            font-size: 1.2em;
-        }
-        
-        /* Experience Section */
-        .experience-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--accent-cyan);
-            padding: 35px;
-            margin-bottom: 60px;
-            transition: transform 0.3s ease;
-        }
-        
-        .experience-card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(0, 255, 255, 0.3);
-            border-left: 4px solid var(--accent-cyan);
-        }
-        
-        .exp-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .exp-role {
-            font-size: 1.5em;
-            font-weight: 800;
-            color: #fff;
-            margin: 0;
-        }
-        
-        .exp-duration {
-            color: var(--accent-cyan);
-            font-weight: 600;
-            font-size: 0.95em;
-            background: rgba(0, 255, 255, 0.1);
-            padding: 5px 12px;
-            border-radius: 20px;
-        }
-        
-        .exp-company {
-            font-size: 1.1em;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-        
-        .exp-list {
-            color: var(--text-muted);
-            line-height: 1.7;
-            padding-left: 20px;
-            margin: 0;
-        }
-        
-        .exp-list li {
-            margin-bottom: 10px;
-        }
-
-        /* Project Cards */
+      }
+      @media (max-width: 850px) {
         .project-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-            margin-bottom: 60px;
-            transition: transform 0.3s ease;
+          display: block;
         }
-
-        .project-card:hover {
-            border-color: rgba(0, 255, 255, 0.3);
-            background: var(--bg-card-hover);
+        .skills-grid {
+          grid-template-columns: 1fr 1fr;
         }
-
-        .flagship {
-            border: 1px solid var(--accent-purple);
-            box-shadow: 0 10px 40px rgba(137, 86, 255, 0.15);
+        aside div {
+          flex-direction: column;
+          gap: 5px;
+          text-align: center;
+          font-size: 13px;
         }
-
-        /* Dashboard Images */
-        .project-visual {
-            width: 100%;
-            border-bottom: 1px solid var(--border-color);
-            background: #000;
-            overflow: hidden;
+        nav > div {
+          gap: 16px;
         }
-
-        .project-visual img {
-            width: 100%;
-            height: auto;
-            max-height: 550px;
-            object-fit: cover;
-            object-position: top;
-            display: block;
+        .intro p {
+          max-width: 62%;
         }
-
-        /* Customer 360 dashboard: show the complete dashboard without cropping */
-        .customer360-visual {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #050812;
-            min-height: 320px;
+      }
+      @media (max-width: 620px) {
+        nav > div {
+          height: 62px;
+          font-size: 13px;
+          gap: 12px;
         }
-
-        .customer360-visual img {
-            width: 100%;
-            height: min(72vh, 760px);
-            max-height: none;
-            object-fit: contain;
-            object-position: center;
+        nav a[href="#skills"] {
+          display: none;
         }
-
-        .project-content {
-            padding: 35px;
+        nav .contact {
+          padding: 6px;
+          font-size: 12px;
         }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-            gap: 10px;
+        .intro {
+          padding: 46px 0 170px;
         }
-
-        .project-title {
-            font-size: 1.8em;
-            font-weight: 800;
-            margin: 0;
-            color: #fff;
+        .intro p {
+          max-width: 100%;
+          font-size: 16px;
         }
-
-        /* Condensed Meta Data */
-        .meta-strip {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 25px;
-            font-size: 0.85em;
-            font-weight: 600;
-            color: var(--text-muted);
+        .actions {
+          gap: 9px;
         }
-
-        .meta-strip span {
-            background: rgba(0,0,0,0.3);
-            padding: 4px 10px;
-            border-radius: 4px;
-            border: 1px solid rgba(255,255,255,0.05);
+        .actions a {
+          padding: 11px;
+          font-size: 14px;
         }
-
-        .meta-strip span b {
-            color: var(--accent-cyan);
-            font-weight: 700;
+        canvas {
+          width: 115%;
+          bottom: 0;
+          height: 185px;
+          mask-image: none;
         }
-
-        /* Condensed Text Layout */
-        .brief-grid {
-            display: grid;
-            gap: 15px;
-            margin-bottom: 25px;
-            font-size: 0.95em;
-            color: var(--text-muted);
+        .skills-grid {
+          grid-template-columns: 1fr;
         }
-
-        .brief-item {
-            background: rgba(0,0,0,0.2);
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 3px solid var(--border-color);
+        .exp-header {
+          display: block;
         }
-
-        .brief-item strong {
-            color: var(--text-main);
-            display: block;
-            margin-bottom: 4px;
-            font-size: 1.05em;
+        aside b {
+          font-size: 30px;
         }
-
-        .impact-box {
-            background: rgba(16, 185, 129, 0.05);
-            border-left: 3px solid var(--success-green);
-            padding: 15px;
-            border-radius: 8px;
-            color: #fff;
-            font-size: 0.95em;
+        aside div {
+          padding: 0 6px;
         }
-
-        .impact-box strong {
-            color: var(--success-green);
-            font-size: 1.05em;
-            display: block;
-            margin-bottom: 4px;
+        section {
+          padding-top: 60px;
         }
-
-        /* Button Layout */
-        .project-actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin-top: 30px;
+        h1 {
+          font-size: 13.6vw;
         }
-
-        footer {
-            text-align: center;
-            padding: 40px;
-            background: var(--bg-main);
-            color: #64748b;
-            font-size: 0.9em;
-            border-top: 1px solid var(--border-color);
+        h3 {
+          font-size: 25px;
         }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.8em;
-            }
-
-            .hero-metrics {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .project-title {
-                font-size: 1.4em;
-            }
-
-            .customer360-visual img {
-                height: 62vh;
-            }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
         }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      .intro {
+        position: relative;
+        animation: none;
+      }
+      .portrait {
+        position: absolute;
+        right: 5%;
+        top: 50%;
+        translate: 0 -50%;
+        width: 31%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: linear-gradient(120deg, #74ffdc, #7788ff 55%, #ba94ff);
+        padding: 4px;
+        box-shadow: 0 0 60px #41e7ff32;
+      }
+      .portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 32%;
+        border-radius: 50%;
+        border: 6px solid #0c1626;
+      }
+      .portrait:before {
+        content: "";
+        position: absolute;
+        inset: -14px;
+        border: 1px solid #91f6ff68;
+        border-radius: 50%;
+      }
+      header h1 {
+        font-size: clamp(46px, 7vw, 96px);
+      }
+      .project-card:nth-child(even) {
+        --dx: 44px;
+        --angle: 6deg;
+      }
+      @keyframes glide {
+        from {
+          opacity: 0;
+          transform: perspective(950px) translate(var(--dx, -44px), 25px) rotateY(var(--angle, -6deg))
+            scale(0.96);
+        }
+      }
+      @keyframes zoom {
+        from {
+          opacity: 0;
+          transform: scale(0.82);
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .intro > :not(.portrait) {
+          animation: enter 0.7s both;
+        }
+        .intro h1 {
+          animation-delay: 0.14s !important;
+        }
+        .intro h2 {
+          animation-delay: 0.24s !important;
+        }
+        .intro p {
+          animation-delay: 0.34s !important;
+        }
+        .intro .actions {
+          animation-delay: 0.44s !important;
+        }
+        .project-card.show {
+          animation: glide 0.78s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+        }
+        .show .project-visual img {
+          animation: zoom 0.76s 0.12s backwards;
+        }
+        .show .project-content,
+        .show.experience-card,
+        .show.skills-grid {
+          animation: enter 0.62s 0.21s backwards;
+        }
+        .show .project-actions {
+          animation: enter 0.55s 0.36s backwards;
+        }
+      }
+      body {
+        overflow-x: clip;
+      }
+      @media (max-width: 620px) {
+        .portrait {
+          position: relative;
+          width: 158px;
+          translate: none;
+          top: auto;
+          right: auto;
+          margin: 0 auto 32px;
+        }
+        .intro {
+          padding: 40px 0;
+          text-align: center;
+        }
+        .actions,
+        .status {
+          justify-content: center;
+        }
+        canvas {
+          top: 0;
+          height: 245px;
+        }
+        header h1 {
+          font-size: 13vw;
+        }
+        .actions {
+          flex-wrap: wrap;
+        }
+      }
+      html {
+        --accent: #ff3756;
+        --line: #41212e;
+        background: #08060c;
+      }
+      body {
+        background: transparent;
+        font-family: Arial, sans-serif;
+        isolation: isolate;
+      }
+      nav {
+        background: #09070de8;
+      }
+      nav .contact,
+      .primary,
+      .btn-primary,
+      .primary:hover,
+      .btn-primary:hover {
+        background: #e50d37;
+        color: white;
+        border-color: #ff466a;
+        box-shadow: 0 0 24px #ff003b44;
+      }
+      nav .contact:hover,
+      .primary:hover,
+      .btn-primary:hover {
+        box-shadow: 0 0 26px #ff003b99;
+        color: white;
+      }
+      header {
+        background: none;
+        isolation: auto;
+      }
+      #dust {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        mask: none;
+        background:
+          radial-gradient(ellipse at 5% 66%, #4a0923, transparent 46%),
+          radial-gradient(ellipse at 85% 40%, #340919, transparent 45%), #08070d;
+        pointer-events: none;
+      }
+      .intro {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: clamp(550px, 48vw, 740px);
+        align-items: flex-start;
+      }
+      header:before,
+      header:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      header:before {
+        background: linear-gradient(130deg, #151723 10%, #110c18ee 39%, #ff003c 68%, #250511 90%);
+        clip-path: polygon(0 0, 32% 0, 51% 61%, 34% 100%, 0 100%);
+        opacity: 0.83;
+      }
+      header:after {
+        background: linear-gradient(135deg, #49526177, #170812 45%, #ff002b 72%, #2d0615);
+        clip-path: polygon(35% 0, 68% 0, 87% 65%, 58% 88%);
+        opacity: 0.7;
+      }
+      .portrait {
+        position: absolute;
+        inset: auto -1% 0 auto;
+        translate: none;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        width: 46%;
+        aspect-ratio: 324/401;
+        max-height: 99%;
+        filter: drop-shadow(0 0 3px #ff173f) drop-shadow(0 0 24px #f00028);
+      }
+      .portrait:before {
+        inset: 5% -12% 0;
+        border: 0;
+        background: radial-gradient(ellipse, #ff0034 7%, #ef0028aa 40%, transparent 69%);
+        z-index: -1;
+      }
+      .portrait img {
+        border: 0;
+        border-radius: 0;
+        object-fit: fill;
+        clip-path: polygon(
+          0 92%,
+          3% 73%,
+          7% 61%,
+          33% 52%,
+          38% 48%,
+          35% 43%,
+          34% 39%,
+          31.5% 38%,
+          29% 31%,
+          30% 29%,
+          32.5% 30%,
+          32% 18%,
+          33% 14%,
+          36% 10%,
+          40% 8%,
+          47% 6%,
+          52% 6%,
+          58% 7%,
+          64% 10%,
+          67.5% 15%,
+          67% 30%,
+          70% 29.5%,
+          71% 31%,
+          68% 38%,
+          65% 39%,
+          61% 47%,
+          65% 51%,
+          92% 60%,
+          100% 87%,
+          100% 100%,
+          0 100%
+        );
+        filter: saturate(0.8) contrast(1.1);
+        mask-image: linear-gradient(black 82%, transparent);
+      }
+      h1,
+      h2 {
+        text-transform: uppercase;
+        font-weight: 900;
+      }
+      header h1 {
+        font-size: clamp(44px, 6.35vw, 87px);
+        letter-spacing: -0.065em;
+        line-height: 1.14;
+      }
+      header h2 {
+        font-size: clamp(16px, 1.7vw, 25px);
+        letter-spacing: 0.015em;
+        color: #fff;
+      }
+      header h2 span {
+        font-weight: 700;
+      }
+      .status,
+      small {
+        font: bold 12px monospace;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #ff6681;
+      }
+      i {
+        box-shadow: 0 0 14px red;
+      }
+      aside b {
+        text-shadow: 0 0 25px #ff003c99;
+      }
+      .experience-card,
+      .skills-grid,
+      .project-card,
+      dialog {
+        background: linear-gradient(145deg, #271422ee, #0c0a12f5);
+        border-color: #613044;
+      }
+      section > h2,
+      section > small {
+        display: block;
+        text-align: center;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        border-radius: 15px;
+      }
+      .project-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 0 34px #ff003333;
+      }
+      .project-visual {
+        aspect-ratio: 1.8;
+        background: linear-gradient(135deg, #351121, #100d16);
+        padding: 0;
+        overflow: hidden;
+      }
+      .project-visual img {
+        height: 100%;
+        object-fit: contain;
+        position: absolute;
+        inset: 0;
+        filter: none;
+      }
+      .project-content {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .project-title {
+        font-size: 22px;
+        line-height: 1.22;
+        letter-spacing: -0.035em;
+      }
+      .open {
+        font: bold 14px Arial;
+        color: #ff7893;
+        background: none;
+        border: none;
+        text-align: left;
+        padding: 22px 0 0;
+        cursor: pointer;
+        margin-top: auto;
+      }
+      dialog {
+        color: white;
+        width: min(94%, 860px);
+        max-height: 88dvh;
+        border-radius: 16px;
+        padding: 0;
+        overscroll-behavior: contain;
+      }
+      dialog::backdrop {
+        background: #040206db;
+        backdrop-filter: blur(8px);
+      }
+      dialog img {
+        width: 100%;
+        display: block;
+      }
+      .close {
+        position: sticky;
+        top: 8px;
+        float: right;
+        margin: 0 10px -46px 0;
+        z-index: 1;
+        background: #df123b;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        color: white;
+        font-size: 25px;
+        cursor: pointer;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      @keyframes assemble {
+        from {
+          transform: perspective(800px) translate3d(var(--offset), 90px, -240px) rotateY(38deg) rotateZ(-7deg);
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .project-card.show {
+          animation: assemble 0.8s var(--wait) cubic-bezier(0.16, 0.85, 0.22, 1) backwards;
+        }
+        dialog[open] {
+          animation: zoom 0.38s;
+        }
+      }
+      @media (max-width: 930px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .intro p {
+          max-width: 49%;
+        }
+        .portrait {
+          width: 49%;
+        }
+      }
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          align-items: center;
+          text-align: center;
+          padding: 24px 0 32px;
+        }
+        .portrait {
+          position: relative;
+          inset: auto;
+          width: min(70%, 300px);
+          margin-bottom: 10px;
+        }
+        .intro p {
+          max-width: 100%;
+          margin: 15px 0 22px;
+        }
+        header h1 {
+          font-size: 11.8vw;
+          margin: 14px 0 8px;
+        }
+        .status {
+          font-size: 10px;
+        }
+        header h2 {
+          font-size: 14px;
+        }
+        .actions {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+        header:before {
+          clip-path: polygon(0 0, 45% 0, 98% 54%, 0 99%);
+        }
+        .project-card {
+          --wait: 0s !important;
+        }
+      }
+      nav {
+        z-index: 10;
+      }
+      header {
+        position: relative;
+        isolation: isolate;
+        background:
+          radial-gradient(ellipse at 78% 73%, #e60023, transparent 39%),
+          linear-gradient(125deg, #10202a, #180814 59%, #550619);
+      }
+      header:before,
+      header:after {
+        display: none;
+      }
+      .intro {
+        min-height: max(560px, calc(100svh - 77px));
+        animation: none;
+      }
+      .intro .portrait {
+        animation: none;
+        max-height: 96%;
+        width: min(51%, 72vh);
+      }
+      .intro > :not(.portrait) {
+        animation: none !important;
+      }
+      #dust {
+        z-index: -2;
+      }
+      .pane {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(130deg, #3d676565, #170f1dda 48%, #ec002a99);
+        will-change: transform;
+      }
+      .pane:nth-child(1) {
+        clip-path: polygon(0 0, 29% 0, 52% 60%, 35% 100%, 0 100%);
+        background: linear-gradient(145deg, #284551, #10101de6 53%, #fa0035);
+      }
+      .pane:nth-child(2) {
+        clip-path: polygon(30% 0, 60% 0, 80% 50%, 53% 59%);
+      }
+      .pane:nth-child(3) {
+        clip-path: polygon(61% 0, 100% 0, 100% 100%, 78% 61%);
+        background: linear-gradient(150deg, #438271aa, #e1002999);
+      }
+      .pane:nth-child(4) {
+        clip-path: polygon(54% 61%, 100% 45%, 100% 100%, 37% 100%);
+        background: linear-gradient(160deg, #fff 60%, #ff0026 60.4%, #520011 76%, #fe0029);
+      }
+      .pane:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 32%, #ffffff29, transparent 64%);
+        animation: sweep 6s infinite;
+      }
+      @keyframes sweep {
+        from {
+          transform: translateX(-110%);
+        }
+        to {
+          transform: translateX(110%);
+        }
+      }
+      aside {
+        background: linear-gradient(105deg, #ab15322e, transparent);
+        margin-top: 36px;
+      }
+      .project-card.show,
+      .grid .project-content,
+      .grid .project-visual img,
+      .grid .project-actions {
+        animation: none !important;
+      }
+      .stage {
+        position: sticky;
+        top: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: calc(100svh - 86px);
+        perspective: 1200px;
+      }
+      #projects {
+        padding-top: 25px;
+      }
+      .stage h2 {
+        text-align: center;
+        margin: 0 0 3vh;
+        font-size: clamp(30px, 5vh, 58px);
+      }
+      .grid {
+        width: min(100%, 1000px);
+        margin: 0 auto;
+        gap: 1.6vh;
+        transform-style: preserve-3d;
+      }
+      .grid .project-card {
+        height: clamp(116px, 22svh, 230px);
+        position: relative;
+        display: block;
+        background: #160c18;
+        cursor: pointer;
+        transform-origin: center;
+        border-radius: 7px;
+        border-color: #aa5269;
+        will-change: transform;
+      }
+      .grid .project-visual {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+      }
+      .grid .project-visual img {
+        object-fit: cover;
+        opacity: 0.68;
+      }
+      .grid .project-content {
+        position: absolute;
+        inset: 0;
+        justify-content: flex-end;
+        padding: 14px;
+        background: linear-gradient(transparent, #1806178a 25%, #170813f7 92%);
+        pointer-events: none;
+      }
+      .grid .project-title {
+        font-size: clamp(15px, 1.25vw, 21px);
+        text-shadow: 0 2px 6px #111;
+      }
+      .open {
+        margin: 0;
+        padding: 8px 0 0;
+        pointer-events: auto;
+        font-size: 12px;
+      }
+      .grid .project-card:hover {
+        border-color: #fff;
+        box-shadow: 0 0 20px #ff003c99;
+      }
+      .grid .project-card:hover img {
+        opacity: 1;
+      }
+      #about {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 8%;
+        align-items: center;
+        padding: 110px 4% 60px;
+      }
+      #about p {
+        max-width: 54ch;
+        font-size: 18px;
+      }
+      .badge {
+        margin: auto;
+        position: relative;
+        max-width: 265px;
+        width: 78%;
+        padding: 10px;
+        border: 1px solid #ac899a;
+        background: radial-gradient(#d50028, #180916 68%);
+        box-shadow: 0 20px 60px #0009;
+        transform: perspective(700px) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, -7deg));
+        transition: transform 0.4s;
+      }
+      .badge img {
+        display: block;
+        width: 100%;
+        clip-path: polygon(
+          0 100%,
+          7% 61%,
+          38% 48%,
+          34% 39%,
+          29% 31%,
+          32% 29%,
+          32% 14%,
+          47% 5%,
+          60% 6%,
+          68% 14%,
+          67% 29%,
+          71% 30%,
+          61% 47%,
+          92% 60%,
+          100% 100%
+        );
+      }
+      .badge:before {
+        content: "";
+        position: absolute;
+        width: 54%;
+        height: 42%;
+        left: 23%;
+        top: -17%;
+        border: 1px solid #aa8191;
+        transform: rotate(45deg);
+        z-index: -1;
+      }
+      .badge small {
+        display: block;
+        text-align: center;
+        padding: 10px;
+        color: white;
+      }
+      .skills-grid {
+        background: none;
+        border: 0;
+        padding: 0;
+        grid-template-columns: 1fr 1fr;
+      }
+      .skill-item,
+      .tools span,
+      form {
+        background: linear-gradient(140deg, #7c153a55, #170d17cf);
+        border: 1px solid #673146;
+        border-radius: 10px;
+        padding: 20px;
+      }
+      .tools {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .tools span {
+        color: white;
+        padding: 12px 16px;
+      }
+      footer {
+        text-align: center;
+      }
+      form {
+        max-width: 700px;
+        margin: 28px auto;
+        text-align: left;
+        display: grid;
+        gap: 16px;
+      }
+      input,
+      textarea {
+        display: block;
+        background: #100b13;
+        border: 1px solid #693044;
+        border-radius: 6px;
+        color: white;
+        font: inherit;
+        padding: 10px;
+        width: 100%;
+      }
+      form button {
+        justify-self: center;
+        cursor: pointer;
+      }
+      @media (max-width: 700px) {
+        .intro {
+          min-height: calc(100svh - 62px);
+        }
+        .intro .portrait {
+          width: min(70%, 34vh);
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .grid .project-card {
+          height: 17svh;
+          min-height: 108px;
+        }
+        .grid .project-content {
+          padding: 8px;
+        }
+        .grid .project-title {
+          font-size: 13px;
+        }
+        .open {
+          font-size: 11px;
+        }
+        .skills-grid,
+        #about {
+          grid-template-columns: 1fr;
+        }
+        #about {
+          gap: 55px;
+        }
+        .stage {
+          top: 64px;
+        }
+        .pane:nth-child(4) {
+          opacity: 0.25;
+        }
+      }
+      @media (min-width: 701px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce), (max-height: 620px) {
+        .stage {
+          position: relative;
+          top: 0;
+        }
+        .grid .project-card {
+          height: 190px;
+        }
+      }
+      .grid {
+        transform-style: flat;
+        position: relative;
+      }
+      .skipgrid {
+        position: absolute;
+        top: 60%;
+        align-self: center;
+        font: 600 13px Arial;
+        color: white;
+        background: #450d20;
+        border: 1px solid #d53554;
+        border-radius: 30px;
+        padding: 10px 18px;
+        cursor: pointer;
+      }
+      .skipgrid[hidden] {
+        display: none;
+      }
+
+      /* Fixed first view. The loader guard also handles JavaScript being disabled. */
+      #glass {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: #0a0910;
+        pointer-events: none;
+        overflow: hidden;
+        contain: strict;
+        animation: safetyHide 0s 3.8s forwards;
+      }
+      #glass canvas {
+        display: block;
+        position: absolute;
+        right: auto;
+        bottom: auto;
+        z-index: auto;
+        mask-image: none;
+        max-width: none;
+        pointer-events: none;
+      }
+      #glass i {
+        position: absolute;
+        left: 50%;
+        top: 49%;
+        width: 3px;
+        height: 10px;
+        margin: 0;
+        border-radius: 0;
+        background: linear-gradient(#fff, #ff2a4b);
+        clip-path: polygon(0 0, 100% 30%, 30% 100%);
+        box-shadow: none;
+      }
+      #glass i:nth-child(2n) {
+        height: 6px;
+      }
+      @keyframes safetyHide {
+        to {
+          visibility: hidden;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #glass {
+          display: none;
+        }
+      }
+      body,
+      .primary,
+      .contact,
+      .btn,
+      .open,
+      .skipgrid,
+      input,
+      textarea {
+        font-family: "DM Sans", Arial, sans-serif;
+      }
+      html {
+        --accent: #ff4563;
+      }
+      nav > div {
+        font-weight: 700;
+        gap: clamp(16px, 3vw, 40px);
+      }
+      .logo {
+        font:
+          700 32px/1 "DM Sans",
+          Arial,
+          sans-serif;
+        letter-spacing: -0.08em;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 4px;
+      }
+      nav .contact,
+      .primary,
+      .contact {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        line-height: 1.5;
+      }
+      svg {
+        vertical-align: -0.15em;
+      }
+      header h1 {
+        font-size: clamp(42px, 6.35vw, 88px);
+        font-weight: 700;
+        letter-spacing: -0.07em;
+      }
+      header h2 {
+        font-size: clamp(15px, 1.58vw, 22px);
+        letter-spacing: 0.018em;
+        font-weight: 700;
+      }
+      header h2 span {
+        color: #ff5670;
+      }
+      header p,
+      .bio p {
+        color: #cdd1df;
+      }
+      .status i {
+        margin: 0 2px 0 0;
+        box-shadow: 0 0 14px #ff2e4b;
+      }
+      .pane:nth-child(4) {
+        background: linear-gradient(161deg, #502032, #ff153bb0 55%, #380515 76%, #f70028);
+      }
+      .intro .portrait {
+        width: min(49%, 69svh);
+        inset: auto 0 0 auto;
+      }
+      .portrait img,
+      .badge img {
+        clip-path: polygon(
+          0 92%,
+          3% 73%,
+          6.9% 61%,
+          8.6% 59.5%,
+          33.5% 52.3%,
+          37.8% 48.4%,
+          36.1% 44.4%,
+          34.8% 39.2%,
+          32.4% 38.6%,
+          30.7% 36.5%,
+          29.3% 31.9%,
+          29.9% 29.6%,
+          31.3% 29%,
+          32.6% 30%,
+          31.9% 21%,
+          32.3% 16.7%,
+          33.2% 13.6%,
+          36.2% 10.7%,
+          39.7% 9.1%,
+          41% 7.1%,
+          45.7% 6.6%,
+          48.4% 5.7%,
+          52% 6.1%,
+          55.6% 6.8%,
+          58.6% 6.5%,
+          62.2% 9%,
+          64.9% 10.4%,
+          67.3% 13.5%,
+          67.6% 15.7%,
+          66.8% 17.5%,
+          67.7% 22.2%,
+          67% 30%,
+          68.6% 29%,
+          70.2% 29.4%,
+          70.8% 31%,
+          70% 34.8%,
+          68.1% 38%,
+          65.8% 39.3%,
+          63.8% 43.9%,
+          61.4% 47%,
+          64% 50.7%,
+          66.9% 52%,
+          91.8% 59.4%,
+          93.5% 64.9%,
+          100% 87%,
+          100% 100%,
+          0 100%
+        );
+      }
+      #about {
+        position: relative;
+        grid-template-columns: 1.65fr 1fr;
+        padding: clamp(50px, 9vw, 110px) 4% 76px;
+        gap: 8%;
+        border-top: 1px solid #512334;
+        margin-top: 30px;
+      }
+      #about h2 {
+        margin: 0 0 22px;
+      }
+      #about p {
+        font-size: clamp(16px, 1.35vw, 18px);
+        line-height: 1.65;
+        max-width: 60ch;
+        margin: 0 0 0.9em;
+      }
+      #about p:first-of-type {
+        color: white;
+      }
+      #about strong,
+      .exp-list strong {
+        display: inline;
+        font-size: inherit;
+        color: #ff7087;
+      }
+      .bio-links {
+        margin-top: 25px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .bio-links .contact {
+        border-color: #f02d4d;
+        background: #cd0e34;
+        color: white;
+      }
+      .work-link {
+        border-bottom: 1px solid #ff5370;
+      }
+      .badge {
+        border-radius: 12px;
+        background: radial-gradient(ellipse at 50% 46%, #ff1838, #900a23 35%, #201322 68%, #0a0a15 100%);
+        border: 1px solid #934f65;
+        padding: 14px 14px 20px;
+        text-align: center;
+        box-shadow:
+          0 20px 60px #0009,
+          0 0 65px #ff002616;
+      }
+      .badge:before {
+        border: 0;
+        width: 45%;
+        height: 30%;
+        top: -18%;
+        left: 27.5%;
+        transform: none;
+        background:
+          linear-gradient(129deg, transparent 48.8%, #ad7a89 49.5%, transparent 50.2%) left top / 51% 100%
+            no-repeat,
+          linear-gradient(51deg, transparent 48.8%, #ad7a89 49.5%, transparent 50.2%) right top / 51% 100%
+            no-repeat;
+      }
+      .badge img {
+        mask-image: linear-gradient(#000 80%, transparent);
+      }
+      .badge small {
+        display: block;
+        color: #fff;
+        font:
+          bold 21px/1.2 "DM Sans",
+          Arial,
+          sans-serif;
+        letter-spacing: -0.045em;
+        padding: 0;
+      }
+      .badge span {
+        font-size: 13px;
+        font-weight: 700;
+        color: #ff6981;
+      }
+      .exp-duration {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ff8295;
+      }
+      .exp-company {
+        color: #fa6982;
+      }
+      .exp-list li {
+        color: #c3c6d3;
+      }
+      .skill-item span {
+        color: #ff6a83;
+      }
+      @media (min-width: 701px) and (max-width: 920px) {
+        .intro p {
+          font-size: 16px;
+        }
+        .actions {
+          gap: 10px;
+        }
+        .actions a {
+          padding: 11px 13px;
+          font-size: 14px;
+        }
+        #about {
+          gap: 5%;
+          padding-inline: 0;
+        }
+      }
+      @media (max-width: 700px) {
+        nav > div {
+          width: 93%;
+          height: 62px;
+          gap: 3.5vw;
+          font-size: clamp(11px, 3.1vw, 14px);
+        }
+        nav a[href="#skills"] {
+          display: none;
+        }
+        nav .contact {
+          font-size: inherit;
+          padding: 6px 10px;
+          gap: 0;
+        }
+        nav .contact svg {
+          display: none;
+        }
+        .logo {
+          font-size: 24px;
+        }
+        .intro .portrait {
+          position: relative;
+          inset: auto;
+          width: min(74%, 36svh);
+        }
+        header h1 {
+          font-size: 12.1vw;
+          line-height: 1.08;
+          margin-top: 20px;
+        }
+        header h2 {
+          font-size: clamp(12px, 3.75vw, 17px);
+        }
+        .intro p {
+          max-width: 43ch;
+          font-size: 16px;
+        }
+        .actions {
+          gap: 10px;
+        }
+        .actions a {
+          padding: 11px 13px;
+          font-size: 14px;
+          gap: 7px;
+        }
+        #about {
+          grid-template-columns: 1fr;
+          padding-inline: 0;
+          gap: 76px;
+        }
+        .exp-duration {
+          display: block;
+          margin-top: 8px;
+        }
+        .badge {
+          width: min(70%, 235px);
+        }
+        .grid .project-title {
+          font-size: clamp(12px, 3vw, 15px);
+        }
+        .open svg {
+          width: 11px;
+          height: 11px;
+        }
+        .bio-links {
+          gap: 16px;
+          font-size: 14px;
+        }
+        .bio-links .contact {
+          padding: 10px 14px;
+        }
+      }
+      @media (max-width: 365px) {
+        nav > div {
+          gap: 2.5vw;
+        }
+        nav .contact {
+          padding-inline: 7px;
+        }
+        .logo {
+          font-size: 21px;
+        }
+        .actions a {
+          font-size: 13px;
+          padding: 10px 9px;
+        }
+        .actions svg {
+          width: 13px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      header p {
+        text-wrap: balance;
+      }
+      #about p {
+        text-wrap: pretty;
+      }
+
+      /* Navigation and common motion surfaces */
+      html {
+        scroll-padding-top: 78px;
+      }
+      nav .nav-sections {
+        display: flex;
+        align-items: center;
+        gap: clamp(15px, 2.4vw, 34px);
+      }
+      nav .nav-sections a {
+        position: relative;
+        padding: 9px 0;
+        color: #e5e3eb;
+      }
+      nav .nav-sections a::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 2px;
+        background: #ff3156;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.28s ease-out;
+      }
+      nav .nav-sections a:hover::after,
+      nav .nav-sections a[aria-current]::after {
+        transform: scaleX(1);
+      }
+      nav .nav-sections a[aria-current] {
+        color: #fff;
+      }
+      #nav-toggle {
+        display: none;
+      }
+      section > h2,
+      .stage h2,
+      footer h2 {
+        font-size: clamp(34px, 4.35vw, 56px);
+        letter-spacing: -0.057em;
+        line-height: 1.07;
+      }
+      .stage,
+      h2,
+      .intro h1 {
+        transform-style: flat;
+      }
+      aside {
+        scroll-margin-top: 12px;
+      }
+      aside b {
+        font-variant-numeric: tabular-nums;
+        display: inline-block;
+      }
+      aside div:last-child b {
+        min-width: 2.6em;
+        text-align: center;
+      }
+      .intro h1,
+      .intro .status,
+      .intro h2,
+      .intro p,
+      .intro .actions {
+        position: relative;
+      }
+      .intro p {
+        max-width: min(46%, 510px);
+        font-size: clamp(16px, 1.42vw, 19px);
+      }
+      #experience {
+        padding-top: clamp(42px, 5vw, 75px);
+      }
+      .experience-card {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: clamp(20px, 3.2vw, 38px);
+        background: linear-gradient(118deg, rgba(94, 18, 43, 0.45), rgba(15, 12, 24, 0.92) 68%);
+        border-color: #7c354d;
+      }
+      .exp-company {
+        font-size: 16px;
+        line-height: 1.35;
+      }
+      .exp-list {
+        list-style: none;
+        margin: 25px 0 0;
+        padding: 0;
+      }
+      .exp-list li {
+        display: grid;
+        grid-template-columns: 26% 1fr;
+        gap: 10px;
+        align-items: baseline;
+        margin: 0;
+        border-top: 1px solid #ffffff1e;
+        padding: 14px 0;
+        line-height: 1.45;
+      }
+      .exp-list li:last-child {
+        padding-bottom: 0;
+      }
+      .exp-list li b {
+        font-size: 16px;
+        color: #f7f7fc;
+        letter-spacing: -0.02em;
+      }
+      .exp-list li span {
+        color: #cfccdb;
+        font-size: 15px;
+      }
+      #projects {
+        padding-top: 0;
+        scroll-margin-top: 0;
+      }
+      .stage {
+        min-height: calc(100svh - 80px);
+        position: relative;
+        top: auto;
+        padding: 40px 0;
+        perspective: none;
+      }
+      .stage h2 {
+        margin: 0 0 30px;
+      }
+      .grid {
+        margin: 0 auto;
+        max-width: 1060px;
+        gap: clamp(10px, 1.6vw, 20px);
+        transform: none;
+      }
+      .grid .project-card {
+        height: clamp(140px, 20svh, 230px);
+        border-color: #a2536d90;
+        border-radius: 11px;
+        will-change: auto;
+        background: #1c0b15;
+      }
+      .grid .project-title {
+        font-size: clamp(15px, 1.32vw, 20px);
+      }
+      .grid .project-visual img {
+        opacity: 0.83;
+        object-fit: cover;
+        max-height: none;
+      }
+      .grid .project-content {
+        padding: clamp(12px, 1.15vw, 18px);
+        background: linear-gradient(0deg, #100a17 0%, #110914ed 25%, #210a1a85 59%, #18031529 100%);
+      }
+      .grid .project-card:focus-within {
+        outline: 2px solid #ff5174;
+        outline-offset: 3px;
+      }
+      .grid .project-card:hover .project-visual img {
+        transform: scale(1.05);
+      }
+      .open {
+        color: #ff91a3;
+        padding-top: 6px;
+      }
+      .grid .project-card:last-child {
+        grid-column: 2;
+      }
+      .grid .project-card svg {
+        vertical-align: -0.23em;
+      }
+      .stage .skipgrid {
+        top: clamp(46px, 5vw, 60px);
+        right: 0;
+        z-index: 4;
+        background: #160c19ef;
+        letter-spacing: 0.01em;
+      }
+      dialog[open] {
+        animation: none;
+      }
+      dialog .project-content {
+        padding: clamp(21px, 3vw, 36px);
+      }
+      dialog .meta-strip span {
+        line-height: 1.7;
+      }
+      dialog .brief-item,
+      dialog .impact-box {
+        color: #e0d8e2;
+      }
+      dialog strong {
+        font-size: 15px;
+        color: #ff788e;
+      }
+      dialog img {
+        max-height: 75vh;
+        object-fit: contain;
+        background: #0c0911;
+      }
+      #about {
+        margin-top: 0;
+        padding-top: clamp(84px, 10vw, 140px);
+        padding-bottom: clamp(82px, 9vw, 138px);
+        min-height: min(90svh, 800px);
+      }
+      #about .badge-hanger {
+        position: relative;
+        perspective: 1100px;
+        transform-origin: 50% -15%;
+      }
+      #about .badge {
+        width: 86%;
+        transform: perspective(760px) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, -4deg));
+        transition: transform 0.38s ease-out;
+      }
+      #about .badge:before {
+        top: -14%;
+        height: 24%;
+        left: 25%;
+        width: 50%;
+      }
+      .badge-hanger:before {
+        content: "";
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        background: #f2697c;
+        position: absolute;
+        top: -14%;
+        left: calc(50% - 5px);
+        box-shadow:
+          0 0 12px #fd2f5f,
+          0 3px 2px #000;
+      }
+      #skills,
+      #stack,
+      footer {
+        border-top: 1px solid #f7759b36;
+        padding: clamp(55px, 7vw, 88px) 0;
+      }
+      #skills h2,
+      #stack h2 {
+        margin-top: 0;
+        margin-bottom: clamp(30px, 3.6vw, 45px);
+      }
+      #skills .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0;
+        border-radius: 0;
+        overflow: visible;
+      }
+      .skill-item {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 18px;
+        position: relative;
+        padding: 22px;
+        background: linear-gradient(125deg, #5212288c, #120d19f5 85%);
+        border-color: #753146bb;
+        border-radius: 12px;
+        transition:
+          border-color 0.25s,
+          background 0.25s;
+      }
+      .skill-item svg {
+        width: 28px;
+        height: 28px;
+        margin-top: 1px;
+        color: #ff5b7a;
+      }
+      .skill-item h3 {
+        font-size: clamp(19px, 1.65vw, 23px);
+        line-height: 1.25;
+        letter-spacing: -0.035em;
+      }
+      .skill-item p {
+        margin: 8px 0 0;
+        font-size: 15px;
+        color: #d0c9d7;
+        line-height: 1.55;
+        text-wrap: pretty;
+      }
+      .skill-item:hover {
+        border-color: #cc4b66;
+        background: linear-gradient(125deg, #69102c99, #150e1cf5 85%);
+      }
+      .tool-grid {
+        margin: 0 auto;
+        list-style: none;
+        max-width: 1080px;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        padding: 0;
+        gap: 16px;
+      }
+      .tool {
+        display: flex;
+        position: relative;
+        isolation: isolate;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+        background: #140f1bd6;
+        border: 1px solid #603247;
+        border-radius: 14px;
+        padding: 25px 5px 20px;
+        min-height: 154px;
+        margin: 0;
+        transition:
+          border-color 0.24s,
+          transform 0.24s;
+      }
+      .tool::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.14;
+        pointer-events: none;
+        border-radius: inherit;
+        background: radial-gradient(ellipse at 50% 22%, var(--tint), transparent 68%);
+        transition: opacity 0.28s;
+      }
+      .tool b {
+        color: white;
+        font-size: clamp(14px, 1.2vw, 17px);
+        text-align: center;
+        letter-spacing: -0.028em;
+        line-height: 1.32;
+      }
+      .tool svg {
+        color: var(--tint);
+        width: 45px;
+        height: 45px;
+        margin: 0 0 13px;
+        transition: transform 0.3s ease-out;
+      }
+      .tool span {
+        font-size: 13px;
+        color: #c5bbce;
+        line-height: 1.35;
+        text-align: center;
+      }
+      .tool:hover::before {
+        opacity: 0.28;
+      }
+      .tool:hover {
+        border-color: var(--tint);
+        transform: translateY(-4px);
+      }
+      .tool:hover svg {
+        transform: scale(1.1) rotate(-5deg);
+      }
+      footer form {
+        padding: 30px;
+        max-width: 740px;
+        background: linear-gradient(130deg, #68133180, #1d1022dc);
+        border-radius: 16px;
+      }
+      footer label {
+        font-size: 15px;
+        font-weight: 700;
+        display: block;
+      }
+      footer input,
+      footer textarea {
+        margin-top: 6px;
+        font-weight: 400;
+        display: block;
+        font-size: 16px;
+      }
+      footer input:focus,
+      footer textarea:focus {
+        border-color: #ff6582;
+        outline: 2px solid #ff517440;
+      }
+      footer textarea {
+        min-height: 105px;
+        resize: vertical;
+      }
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 14px 26px;
+      }
+      .socials a {
+        margin: 0;
+      }
+      footer button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      @media (max-width: 1050px) {
+        .tool-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 14px;
+        }
+        .tool b {
+          font-size: 16px;
+        }
+        nav > div {
+          gap: 22px;
+        }
+      }
+      @media (max-width: 830px) {
+        nav > div {
+          width: 92%;
+          height: 64px;
+          gap: 16px;
+        }
+        nav .contact {
+          padding: 7px 12px;
+          font-size: 14px;
+        }
+        #nav-toggle {
+          display: grid;
+          place-items: center;
+          background: none;
+          color: white;
+          border: 1px solid #ffffff35;
+          border-radius: 9px;
+          width: 39px;
+          height: 39px;
+          cursor: pointer;
+        }
+        nav .nav-sections {
+          display: none;
+          position: absolute;
+          top: calc(100% + 1px);
+          left: 0;
+          width: 100%;
+          padding: 14px 5% 18px;
+          background: #0e0c16fc;
+          box-shadow: 0 7px 18px #0002;
+          border-bottom: 1px solid #742338;
+        }
+        nav .nav-sections.menu-open {
+          display: grid;
+          gap: 0;
+        }
+        nav .nav-sections a,
+        nav .nav-sections a[href="#skills"] {
+          display: block;
+          font-size: 16px;
+          padding: 12px 0;
+        }
+        html {
+          scroll-padding-top: 65px;
+        }
+        #skills .skills-grid,
+        .tool-grid {
+          gap: 12px;
+        }
+        .skill-item {
+          gap: 13px;
+          padding: 18px;
+        }
+        .exp-list li {
+          grid-template-columns: 30% 1fr;
+        }
+        .stage .skipgrid {
+          top: 8px;
+          font-size: 11px;
+          padding: 5px 9px;
+        }
+      }
+      @media (max-width: 700px) {
+        .intro p {
+          max-width: 38ch;
+        }
+        #skills .skills-grid {
+          grid-template-columns: 1fr;
+        }
+        #about {
+          padding-top: 65px;
+          gap: 74px;
+          min-height: 0;
+        }
+        #about .badge {
+          width: min(72%, 240px);
+        }
+        #about .badge-hanger {
+          width: 100%;
+        }
+        .exp-list li {
+          grid-template-columns: 1fr;
+          gap: 6px;
+          padding: 13px 0;
+        }
+        .exp-list li span {
+          font-size: 14px;
+        }
+        .exp-list li b {
+          font-size: 17px;
+        }
+        .exp-company {
+          font-size: 14px;
+        }
+        .exp-header .exp-duration {
+          display: block;
+        }
+        .grid .project-card {
+          height: clamp(128px, 17.5svh, 180px);
+        }
+        .grid .project-card:last-child {
+          grid-column: 1/-1;
+          width: calc(50% - 5px);
+          justify-self: center;
+        }
+        .grid .project-content {
+          padding: 10px;
+        }
+        .grid .project-title {
+          font-size: clamp(13px, 3.4vw, 17px);
+        }
+        .grid .project-content button {
+          font-size: 11px;
+          text-align: left;
+        }
+        .stage {
+          min-height: auto;
+          padding: 54px 0 40px;
+        }
+        .tool-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .tool {
+          min-height: 124px;
+          padding: 17px 4px 14px;
+        }
+        .tool svg {
+          width: 36px;
+          height: 36px;
+          margin-bottom: 9px;
+        }
+        .tool b {
+          font-size: 14px;
+        }
+        .tool span {
+          font-size: 11.5px;
+        }
+        .skill-item svg {
+          width: 24px;
+          height: 24px;
+        }
+        footer form {
+          padding: 19px;
+        }
+        .socials {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 420px) {
+        .tool-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tool b {
+          font-size: 15px;
+        }
+        .tool span {
+          font-size: 12px;
+        }
+        .grid .project-content {
+          padding: 8px;
+        }
+        .grid .project-card {
+          height: 140px;
+        }
+      }
+      @media (max-width: 355px) {
+        .grid .project-title {
+          font-size: 12px;
+        }
+        .grid .project-content button {
+          font-size: 10px;
+        }
+        .grid .project-card {
+          height: 146px;
+        }
+        .grid .project-card .open svg {
+          display: none;
+        }
+        nav > div {
+          gap: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stage .skipgrid {
+          display: none;
+        }
+      }
+      .grid.ready-to-fly .project-card {
+        opacity: 0;
+      }
+      .grid.ready-to-fly:focus-within .project-card {
+        opacity: 1;
+      }
+      .grid.in-flight .project-card {
+        will-change: transform, opacity;
+      }
+      .grid.in-flight .project-visual img {
+        transition: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .grid.ready-to-fly .project-card {
+          opacity: 1;
+        }
+      }
+      /* Animated shadows stay inside the viewport, even at the start of a swing. */
+      main {
+        width: 100%;
+        max-width: none;
+        overflow: clip;
+      }
+      main > section,
+      main > footer,
+      main > aside {
+        width: min(88%, 1160px);
+        margin-inline: auto;
+      }
+      #about {
+        padding-inline: min(4%, 48px);
+      }
+      @media (max-width: 920px) {
+        #about {
+          padding-inline: 0;
+        }
+      }
+      @media (max-width: 830px) {
+        .nav-sections.menu-open a {
+          line-height: 1.4;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
     </style>
-</head>
+    <noscript>
+      <style>
+        #glass {
+          display: none;
+        }
+        .grid .project-card {
+          height: auto;
+        }
+        .grid .project-visual {
+          position: relative;
+        }
+        .grid .project-content {
+          position: static;
+          pointer-events: auto;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body id="top">
+    <div id="glass" aria-hidden="true"></div>
 
-<body>
-
-    <!-- NAVBAR -->
-    <nav>
-        <a href="#" class="nav-logo">JS.</a>
-
-        <div>
-            <a href="https://github.com/Devil85killer"
-               target="_blank"
-               style="color:#fff; text-decoration:none; font-weight:600;">
-                GitHub
-            </a>
+    <!-- Navigation -->
+    <nav aria-label="Main">
+      <div>
+        <a class="logo" href="#top">JS<span>.</span></a>
+        <div class="nav-sections" id="nav-list">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#stack">Tech stack</a>
         </div>
+        <a class="contact" href="#contact">
+          Contact me
+          <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8" fill="none" />
+          </svg>
+        </a>
+        <button
+          type="button"
+          id="nav-toggle"
+          aria-label="Navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-list"
+        >
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
     </nav>
 
+    <!-- Animated background -->
+    <canvas id="dust" aria-hidden="true"></canvas>
 
-    <!-- HERO -->
+    <!-- Introduction and portrait -->
     <header>
-
-        <div class="status-badge">
-            🟢 Open to Data Analyst Roles
+      <div class="pane"></div>
+      <div class="pane"></div>
+      <div class="pane"></div>
+      <div class="pane"></div>
+      <div class="intro">
+        <div class="portrait">
+          <img
+            alt="Jogesh Sahu"
+            src="https://raw.githubusercontent.com/Devil85killer/Data-Analytics-Portfolio/main/WhatsApp%20Image%202026-10-09%20at%209.36.14%20AM.jpeg"
+          />
         </div>
-
-        <div class="profile-pic-container">
-            <img src="WhatsApp Image 2026-10-09 at 9.36.14 AM.jpeg "
-                 alt="Jogesh Sahu Profile"
-                 class="profile-pic">
+        <div class="status">
+          <i></i>
+          Open to data analyst roles
         </div>
-
-        <h1>Jogesh Sahu</h1>
-
-        <p class="title">
-            Data Analyst | Transform Data Into Decisions
+        <h1>Jogesh Sahu<span>.</span></h1>
+        <h2>
+          Data Analyst
+          <span>/ Credit Risk Analytics</span>
+        </h2>
+        <p>
+          I combine SQL, Python, SAS and Power BI with machine learning to spot emerging risks in credit card
+          portfolios.
         </p>
-
-        <div class="hero-metrics">
-        
-            <!-- ADDED EXPERIENCE PILL HERE -->
-            <div class="metric-pill">
-                <span>💼</span> 2 Years Experience
-            </div>
-
-            <div class="metric-pill">
-                <span>🚀</span> 7 Analytics Projects
-            </div>
-
-            <div class="metric-pill">
-                <span>💻</span>
-                SQL • Python • Power BI • SAS • Alteryx • Excel • Machine Learning • Generative AI • Snowflake • Agile/Jira 
-            </div>
-
-            <div class="metric-pill">
-                <span>📊</span> 1M+ Rows Analyzed
-            </div>
-
-            <div class="metric-pill">
-                <span>📈</span> Interactive Dashboards
-            </div>
-
+        <div class="actions">
+          <a class="primary" href="#projects">
+            Explore projects
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 2v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+          </a>
+          <a
+            class="contact"
+            href="https://drive.google.com/file/d/1PhTczTaaT5_WdIaRg6aWT9Fz0kHjsgDa/view?usp=sharing"
+          >
+            View résumé
+            <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8" fill="none" />
+            </svg>
+          </a>
         </div>
-
-        <div class="hero-btns">
-
-            <!-- DRIVE LINK IS ALREADY UPDATED HERE -->
-            <a href="https://drive.google.com/file/d/1PhTczTaaT5_WdIaRg6aWT9Fz0kHjsgDa/view?usp=sharing"
-               target="_blank"
-               class="btn btn-primary">
-                📄 View Resume
-            </a>
-
-            <a href="https://github.com/Devil85killer"
-               target="_blank"
-               class="btn btn-outline">
-                💻 GitHub
-            </a>
-
-            <a href="https://www.linkedin.com/in/jogesh-sahu-360377260"
-               target="_blank"
-               class="btn btn-outline">
-                🔗 LinkedIn
-            </a>
-
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sahujogesh143@gmail.com"
-               target="_blank"
-               class="btn btn-outline">
-                ✉️ Contact Me
-            </a>
-
-        </div>
-
+      </div>
     </header>
 
-
-    <!-- MAIN CONTENT -->
-    <div class="container">
-
-        <h2 class="section-title">
-            What I Can Do
-        </h2>
-
-        <div class="skills-grid">
-
-            <div class="skill-item">
-                <span>✓</span>
-                SQL Data Analysis
-            </div>
-
-            <div class="skill-item">
-                <span>✓</span>
-                Dashboard Development
-            </div>
-
-            <div class="skill-item">
-                <span>✓</span>
-                Data Cleaning & ETL (Alteryx/SAS)
-            </div>
-
-            <div class="skill-item">
-                <span>✓</span>
-                Exploratory Data Analysis
-            </div>
-
-            <div class="skill-item">
-                <span>✓</span>
-                Business Insights & Excel Modeling
-            </div>
-
-            <div class="skill-item">
-                <span>✓</span>
-                Predictive Analytics & Machine Learning
-            </div>
-
+    <!-- Portfolio statistics -->
+    <main>
+      <aside aria-label="Portfolio in numbers">
+        <div>
+          <b>3</b>
+          Years of experience
         </div>
-        
-        <!-- ================================================= -->
-        <!-- PROFESSIONAL EXPERIENCE SECTION ADDED HERE -->
-        <!-- ================================================= -->
-        <h2 class="section-title">
-            Professional Experience
-        </h2>
-        
+        <div>
+          <b>7</b>
+          Analytics projects
+        </div>
+        <div>
+          <b>1M+</b>
+          Rows analyzed
+        </div>
+      </aside>
+
+      <!-- Professional experience -->
+      <section id="experience">
+        <h2>Experience<span>.</span></h2>
+
         <div class="experience-card">
-            <div class="exp-header">
-                <h3 class="exp-role">Data Analyst</h3>
-                <span class="exp-duration">Nov 2024 - Present</span>
-            </div>
-            <div class="exp-company">Queensland Country Bank | Banking Credit Risk</div>
-            
-            <ul class="exp-list">
-                <li>Analyzed credit card portfolio performance using <strong>SQL, Python and SAS</strong>, covering 30/60/90+ DPD, delinquency, and roll rates.</li>
-                <li>Developed complex SQL queries for data extraction, transformation, joins and analysis across customer, transaction and repayment datasets.</li>
-                <li>Performed customer segmentation and risk profiling using credit score, utilization, outstanding balance and repayment behavior.</li>
-                <li>Developed <strong>Power BI</strong> dashboards for portfolio performance, credit risk KPIs, delinquency, segmentation and vintage analysis.</li>
-                <li>Automated MIS, data validation and reporting workflows using SQL and Python, improving reporting efficiency.</li>
-            </ul>
+          <div class="exp-header">
+            <h3 class="exp-role">Data Analyst</h3>
+            <span class="exp-duration">Jan 2024 – Present</span>
+          </div>
+          <div class="exp-company">QuantEdge Consulting · Client — Queensland Country Bank</div>
+
+          <ul class="exp-list">
+            <li>
+              <b>Portfolio monitoring</b>
+              <span>
+                Tracked 30, 60 and 90+ days past due, roll rates and early warning indicators with SQL, Python
+                and SAS.
+              </span>
+            </li>
+            <li>
+              <b>Data quality</b>
+              <span>
+                Used SQL to reconcile account, transaction and repayment records across source systems.
+              </span>
+            </li>
+            <li>
+              <b>Risk segmentation</b>
+              <span>
+                Compared credit scores, utilisation, balances and payment history to identify higher-risk
+                customer groups.
+              </span>
+            </li>
+            <li>
+              <b>Power BI reporting</b>
+              <span>
+                Built dashboards to compare delinquency, credit risk and performance across customer segments
+                and account vintages.
+              </span>
+            </li>
+            <li>
+              <b>Automation</b>
+              <span>
+                Automated data checks and monthly reports with SQL and Python, reducing manual reporting work
+                by
+                <strong>30%</strong>
+                .
+              </span>
+            </li>
+          </ul>
         </div>
+      </section>
 
+      <!-- Projects and case studies -->
+      <section id="projects">
+        <div class="stage">
+          <h2>Projects<span>.</span></h2>
+          <div class="grid">
+            <!-- PROJECT 1 - CUSTOMER 360 -->
 
-        <h2 class="section-title">
-            Case Studies & Projects
-        </h2>
-
-
-        <!-- ================================================= -->
-        <!-- PROJECT 1 - CUSTOMER 360 -->
-        <!-- ================================================= -->
-
-        <div class="project-card flagship customer360-card">
-
-            <div class="project-visual customer360-visual">
-
+            <div class="project-card flagship customer360-card">
+              <div class="project-visual customer360-visual">
                 <img
-                    src="https://raw.githubusercontent.com/Devil85killer/Customer-360-Financial-Analytics/main/outputs/Screenshot%202026-08-17%20150311.png"
-                    alt="Customer 360 Financial Analytics Dashboard">
+                  src="https://raw.githubusercontent.com/Devil85killer/Customer-360-Financial-Analytics/main/outputs/Screenshot%202026-08-17%20150311.png"
+                  alt="Customer 360 Financial Analytics Dashboard"
+                />
+              </div>
 
-            </div>
-
-            <div class="project-content">
-
+              <div class="project-content">
                 <div class="project-header">
-
-                    <h3 class="project-title">
-                        Customer 360 – Financial Analytics
-                    </h3>
-
+                  <h3 class="project-title">Customer 360 – Financial Analytics</h3>
                 </div>
 
                 <div class="meta-strip">
+                  <span>
+                    <b>Tools:</b>
+                    SQL Server, Python, Machine Learning, Power BI, DAX
+                  </span>
 
-                    <span>
-                        <b>Tools:</b>
-                        SQL Server, Python, Machine Learning, Power BI, DAX
-                    </span>
+                  <span>
+                    <b>Dataset:</b>
+                    100,000 Customers
+                  </span>
 
-                    <span>
-                        <b>Dataset:</b>
-                        100,000 Customers
-                    </span>
-
-                    <span>
-                        <b>Domain:</b>
-                        Banking, Credit Risk & Fraud
-                    </span>
-
+                  <span>
+                    <b>Domain:</b>
+                    Banking, Credit Risk & Fraud
+                  </span>
                 </div>
 
                 <div class="brief-grid">
+                  <div class="brief-item">
+                    <strong>Problem</strong>
 
-                    <div class="brief-item">
+                    Financial information was distributed across customer, banking, UPI, credit card and fraud
+                    datasets, making it difficult to create a unified customer-level credit risk view.
+                  </div>
 
-                        <strong>🚨 Problem</strong>
+                  <div class="brief-item">
+                    <strong>Key Insight</strong>
 
-                        Financial information was distributed across customer,
-                        banking, UPI, credit card and fraud datasets, making it
-                        difficult to create a unified customer-level credit risk view.
-
-                    </div>
-
-                    <div class="brief-item"
-                         style="border-left-color: var(--accent-cyan);">
-
-                        <strong>🔍 Key Insight</strong>
-
-                        Built a complete Customer 360 view of 100,000 customers
-                        combining financial behaviour, fraud indicators, credit
-                        scores and ML predictions to support credit decisions.
-
-                    </div>
-
+                    Built a complete Customer 360 view of 100,000 customers combining financial behaviour,
+                    fraud indicators, credit scores and ML predictions to support credit decisions.
+                  </div>
                 </div>
 
                 <div class="impact-box">
+                  <strong>Business Impact</strong>
 
-                    <strong>💰 Business Impact</strong>
-
-                    Created an end-to-end credit risk decision-support solution
-                    that identifies Eligible, Review Required and Not Eligible
-                    customers while recommending suitable credit limits.
-
+                  Created an end-to-end credit risk decision-support solution that identifies Eligible, Review
+                  Required and Not Eligible customers while recommending suitable credit limits.
                 </div>
 
                 <div class="project-actions">
+                  <a
+                    href="https://github.com/Devil85killer/Customer-360-Financial-Analytics/blob/main/outputs/Screenshot%202026-08-17%20150311.png"
+                    target="_blank"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Live Dashboard
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Customer-360-Financial-Analytics/blob/main/outputs/Screenshot%202026-08-17%20150311.png"
-                       target="_blank"
-                       class="btn btn-primary btn-sm">
-                        📈 Live Dashboard
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/Customer-360-Financial-Analytics"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    GitHub Repo
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Customer-360-Financial-Analytics"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        💻 GitHub Repo
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/Customer-360-Financial-Analytics/tree/main/outputs"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    View Outputs
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Customer-360-Financial-Analytics/tree/main/outputs"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📁 View Outputs
-                    </a>
-
-                    <a href="https://github.com/Devil85killer/Customer-360-Financial-Analytics#readme"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📝 Case Study
-                    </a>
-
+                  <a
+                    href="https://github.com/Devil85killer/Customer-360-Financial-Analytics#readme"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    Case Study
+                  </a>
                 </div>
-
+              </div>
             </div>
-        </div>
 
+            <!-- PROJECT 2 -->
 
-
-        <!-- ================================================= -->
-        <!-- PROJECT 2 -->
-        <!-- ================================================= -->
-
-        <div class="project-card flagship">
-
-            <div class="project-visual">
+            <div class="project-card flagship">
+              <div class="project-visual">
                 <img
-                    src="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics/blob/main/dashboard_preview.png?raw=true"
-                    alt="E-Commerce Churn Dashboard">
-            </div>
+                  src="https://raw.githubusercontent.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics/main/dashboard_preview.png"
+                  alt="E-Commerce Churn Dashboard"
+                />
+              </div>
 
-            <div class="project-content">
-
+              <div class="project-content">
                 <div class="project-header">
-                    <h3 class="project-title">
-                        E-Commerce Predictive Customer Churn Analytics
-                    </h3>
+                  <h3 class="project-title">E-Commerce Predictive Customer Churn Analytics</h3>
                 </div>
 
                 <div class="meta-strip">
+                  <span>
+                    <b>Tools:</b>
+                    Power BI, Python (ML), SQL, DAX
+                  </span>
 
-                    <span>
-                        <b>Tools:</b>
-                        Power BI, Python (ML), SQL, DAX
-                    </span>
+                  <span>
+                    <b>Dataset:</b>
+                    56,000+ Customers
+                  </span>
 
-                    <span>
-                        <b>Dataset:</b>
-                        56,000+ Customers
-                    </span>
-
-                    <span>
-                        <b>Domain:</b>
-                        E-Commerce & Risk
-                    </span>
-
+                  <span>
+                    <b>Domain:</b>
+                    E-Commerce & Risk
+                  </span>
                 </div>
 
                 <div class="brief-grid">
+                  <div class="brief-item">
+                    <strong>Problem</strong>
 
-                    <div class="brief-item">
+                    High customer attrition and reactive retention strategies were putting $6.98M in customer
+                    revenue at risk.
+                  </div>
 
-                        <strong>🚨 Problem</strong>
+                  <div class="brief-item">
+                    <strong>Key Insight</strong>
 
-                        High customer attrition and reactive retention strategies
-                        were putting $6.98M in customer revenue at risk.
-
-                    </div>
-
-                    <div class="brief-item"
-                         style="border-left-color: var(--accent-cyan);">
-
-                        <strong>🔍 Key Insight</strong>
-
-                        Identified that 75.16% overall churn risk was concentrated
-                        among high-monetary customers requiring urgent segmentation
-                        and intervention.
-
-                    </div>
-
+                    Identified that 75.16% overall churn risk was concentrated among high-monetary customers
+                    requiring urgent segmentation and intervention.
+                  </div>
                 </div>
 
                 <div class="impact-box">
+                  <strong>Business Impact</strong>
 
-                    <strong>💰 Business Impact</strong>
-
-                    Created an actionable Power BI dashboard with a target action
-                    list to protect revenue at risk and optimize retention marketing.
-
+                  Created an actionable Power BI dashboard with a target action list to protect revenue at
+                  risk and optimize retention marketing.
                 </div>
 
                 <div class="project-actions">
+                  <a
+                    href="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics"
+                    target="_blank"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Live Dashboard
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics"
-                       target="_blank"
-                       class="btn btn-primary btn-sm">
-                        📈 Live Dashboard
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    GitHub Repo
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        💻 GitHub Repo
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics/tree/main/data"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    View Dataset
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics/tree/main/data"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📁 View Dataset
-                    </a>
-
-                    <a href="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics#readme"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📝 Case Study
-                    </a>
-
+                  <a
+                    href="https://github.com/Devil85killer/E-Commerce-Predictive-Customer-Churn-Analytics#readme"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    Case Study
+                  </a>
                 </div>
-
+              </div>
             </div>
-        </div>
 
+            <!-- PROJECT 3 -->
 
-
-
-        <!-- ================================================= -->
-        <!-- PROJECT 3 -->
-        <!-- ================================================= -->
-
-        <div class="project-card">
-
-            <div class="project-visual">
-
+            <div class="project-card">
+              <div class="project-visual">
                 <img
-                    src="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL/blob/main/Banking_Audit_Project/Screenshot%202026-03-22%20003142.png?raw=true"
-                    alt="Banking Dashboard">
+                  src="https://raw.githubusercontent.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL/main/Banking_Audit_Project/Screenshot%202026-03-22%20003142.png"
+                  alt="Banking Dashboard"
+                />
+              </div>
 
-            </div>
-
-            <div class="project-content">
-
+              <div class="project-content">
                 <div class="project-header">
-
-                    <h3 class="project-title">
-                        Banking Audit & Fraud Detection System
-                    </h3>
-
+                  <h3 class="project-title">Banking Audit & Fraud Detection System</h3>
                 </div>
 
                 <div class="meta-strip">
+                  <span>
+                    <b>Tools:</b>
+                    Advanced SQL, Power BI
+                  </span>
 
-                    <span>
-                        <b>Tools:</b>
-                        Advanced SQL, Power BI
-                    </span>
+                  <span>
+                    <b>Dataset:</b>
+                    500K+ Rows
+                  </span>
 
-                    <span>
-                        <b>Dataset:</b>
-                        500K+ Rows
-                    </span>
-
-                    <span>
-                        <b>Domain:</b>
-                        Banking & Risk
-                    </span>
-
+                  <span>
+                    <b>Domain:</b>
+                    Banking & Risk
+                  </span>
                 </div>
 
                 <div class="brief-grid">
+                  <div class="brief-item">
+                    <strong>Problem</strong>
 
-                    <div class="brief-item">
+                    Manual audit of 500K+ transaction logs created a reactive environment vulnerable to rapid
+                    fraudulent transfers.
+                  </div>
 
-                        <strong>🚨 Problem</strong>
+                  <div class="brief-item">
+                    <strong>Key Insight</strong>
 
-                        Manual audit of 500K+ transaction logs created a reactive
-                        environment vulnerable to rapid fraudulent transfers.
-
-                    </div>
-
-                    <div class="brief-item"
-                         style="border-left-color: var(--accent-cyan);">
-
-                        <strong>🔍 Key Insight</strong>
-
-                        SQL anomaly detection revealed 82% of flagged transactions
-                        occurred outside normal banking hours in 3 specific branches.
-
-                    </div>
-
+                    SQL anomaly detection revealed 82% of flagged transactions occurred outside normal banking
+                    hours in 3 specific branches.
+                  </div>
                 </div>
 
                 <div class="impact-box">
+                  <strong>Business Impact</strong>
 
-                    <strong>💰 Business Impact</strong>
-
-                    Reduced manual compliance audit time by 60% and proactively
-                    flagged high-risk transfers for mandatory 2FA verification.
-
+                  Reduced manual compliance audit time by 60% and proactively flagged high-risk transfers for
+                  mandatory 2FA verification.
                 </div>
 
                 <div class="project-actions">
+                  <a
+                    href="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL/blob/main/Banking_Audit_Project/Screenshot%202026-03-22%20003142.png?raw=true"
+                    target="_blank"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Live Dashboard
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL/blob/main/Banking_Audit_Project/Screenshot%202026-03-22%20003142.png?raw=true"
-                       target="_blank"
-                       class="btn btn-primary btn-sm">
-                        📈 Live Dashboard
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    GitHub Repo
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        💻 GitHub Repo
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL/blob/main/Banking_Audit_Project/synthetic_fraud_dataset.csv"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    View Dataset
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL/blob/main/Banking_Audit_Project/synthetic_fraud_dataset.csv"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📁 View Dataset
-                    </a>
-
-                    <a href="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL#readme"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📝 Case Study
-                    </a>
-
+                  <a
+                    href="https://github.com/Devil85killer/Banking-Transaction-Audit-PowerBI-SQL#readme"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    Case Study
+                  </a>
                 </div>
-
+              </div>
             </div>
-        </div>
 
+            <!-- PROJECT 4 -->
 
-        <!-- ================================================= -->
-        <!-- PROJECT 4 -->
-        <!-- ================================================= -->
-
-        <div class="project-card">
-
-            <div class="project-visual">
-
+            <div class="project-card">
+              <div class="project-visual">
                 <img
-                    src="https://raw.githubusercontent.com/Devil85killer/FinSight-Credit-Risk-Analytics/main/Screenshot%202026-06-15%20163433.png"
-                    alt="FinSight Dashboard">
+                  src="https://raw.githubusercontent.com/Devil85killer/FinSight-Credit-Risk-Analytics/main/Screenshot%202026-06-15%20163433.png"
+                  alt="FinSight Dashboard"
+                />
+              </div>
 
-            </div>
-
-            <div class="project-content">
-
-                <h3 class="project-title" style="margin-bottom: 15px;">
-                    FinSight: Predictive Credit Risk Engine
-                </h3>
+              <div class="project-content">
+                <h3 class="project-title">FinSight: Predictive Credit Risk Engine</h3>
 
                 <div class="meta-strip">
+                  <span>
+                    <b>Tools:</b>
+                    Python (SMOTE/ML), DAX, Power BI
+                  </span>
 
-                    <span>
-                        <b>Tools:</b>
-                        Python (SMOTE/ML), DAX, Power BI
-                    </span>
+                  <span>
+                    <b>Dataset:</b>
+                    10,000+ Rows
+                  </span>
 
-                    <span>
-                        <b>Dataset:</b>
-                        10,000+ Rows
-                    </span>
-
-                    <span>
-                        <b>Domain:</b>
-                        Credit Risk
-                    </span>
-
+                  <span>
+                    <b>Domain:</b>
+                    Credit Risk
+                  </span>
                 </div>
 
                 <div class="brief-grid">
+                  <div class="brief-item">
+                    <strong>Problem</strong>
 
-                    <div class="brief-item">
+                    Static risk assessment rules were failing to identify high-risk customers prior to loan
+                    default.
+                  </div>
 
-                        <strong>🚨 Problem</strong>
+                  <div class="brief-item">
+                    <strong>Key Insight</strong>
 
-                        Static risk assessment rules were failing to identify
-                        high-risk customers prior to loan default.
-
-                    </div>
-
-                    <div class="brief-item"
-                         style="border-left-color: var(--accent-cyan);">
-
-                        <strong>🔍 Key Insight</strong>
-
-                        ML modeling highlighted that customers with low Credit
-                        Scores and high Utilization Ratios drove the vast majority
-                        of defaults.
-
-                    </div>
-
+                    ML modeling highlighted that customers with low Credit Scores and high Utilization Ratios
+                    drove the vast majority of defaults.
+                  </div>
                 </div>
 
                 <div class="impact-box">
+                  <strong>Business Impact</strong>
 
-                    <strong>💰 Business Impact</strong>
-
-                    Increased minority risk identification by 100% using SMOTE,
-                    creating a framework for proactive credit limit adjustments.
-
+                  Increased minority risk identification by 100% using SMOTE, creating a framework for
+                  proactive credit limit adjustments.
                 </div>
 
                 <div class="project-actions">
+                  <a
+                    href="https://github.com/Devil85killer/FinSight-Credit-Risk-Analytics"
+                    target="_blank"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Live Dashboard
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/FinSight-Credit-Risk-Analytics"
-                       target="_blank"
-                       class="btn btn-primary btn-sm">
-                        📈 Live Dashboard
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/FinSight-Credit-Risk-Analytics"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    GitHub Repo
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/FinSight-Credit-Risk-Analytics"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        💻 GitHub Repo
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/FinSight-Credit-Risk-Analytics/blob/main/Credit_Card_Dataset.csv"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    View Dataset
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/FinSight-Credit-Risk-Analytics/blob/main/Credit_Card_Dataset.csv"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📁 View Dataset
-                    </a>
-
-                    <a href="https://github.com/Devil85killer/FinSight-Credit-Risk-Analytics#readme"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📝 Case Study
-                    </a>
-
+                  <a
+                    href="https://github.com/Devil85killer/FinSight-Credit-Risk-Analytics#readme"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    Case Study
+                  </a>
                 </div>
-
+              </div>
             </div>
-        </div>
 
+            <!-- PROJECT 5 -->
 
-        <!-- ================================================= -->
-        <!-- PROJECT 5 -->
-        <!-- ================================================= -->
-
-        <div class="project-card">
-
-            <div class="project-visual">
-
+            <div class="project-card">
+              <div class="project-visual">
                 <img
-                    src="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI/blob/main/Screenshot%202026-03-30%20040131.png?raw=true"
-                    alt="Healthcare Dashboard">
+                  src="https://raw.githubusercontent.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI/main/Screenshot%202026-03-30%20040131.png"
+                  alt="Healthcare Dashboard"
+                />
+              </div>
 
-            </div>
-
-            <div class="project-content">
-
-                <h3 class="project-title" style="margin-bottom: 15px;">
-                    Healthcare Operations Optimization
-                </h3>
+              <div class="project-content">
+                <h3 class="project-title">Healthcare Operations Optimization</h3>
 
                 <div class="meta-strip">
+                  <span>
+                    <b>Tools:</b>
+                    Python, T-SQL, Power BI
+                  </span>
 
-                    <span>
-                        <b>Tools:</b>
-                        Python, T-SQL, Power BI
-                    </span>
+                  <span>
+                    <b>Dataset:</b>
+                    100K+ Records
+                  </span>
 
-                    <span>
-                        <b>Dataset:</b>
-                        100K+ Records
-                    </span>
-
-                    <span>
-                        <b>Domain:</b>
-                        Healthcare
-                    </span>
-
+                  <span>
+                    <b>Domain:</b>
+                    Healthcare
+                  </span>
                 </div>
 
                 <div class="brief-grid">
+                  <div class="brief-item">
+                    <strong>Problem</strong>
 
-                    <div class="brief-item">
+                    A 20%+ appointment no-show rate was creating severe bottlenengths and causing significant
+                    monthly revenue loss.
+                  </div>
 
-                        <strong>🚨 Problem</strong>
+                  <div class="brief-item">
+                    <strong>Key Insight</strong>
 
-                        A 20%+ appointment no-show rate was creating severe
-                        bottlenengths and causing significant monthly revenue loss.
-
-                    </div>
-
-                    <div class="brief-item"
-                         style="border-left-color: var(--accent-cyan);">
-
-                        <strong>🔍 Key Insight</strong>
-
-                        70% of all no-shows were heavily concentrated in the
-                        18-25 demographic specifically for early morning appointments.
-
-                    </div>
-
+                    70% of all no-shows were heavily concentrated in the 18-25 demographic specifically for
+                    early morning appointments.
+                  </div>
                 </div>
 
                 <div class="impact-box">
+                  <strong>Business Impact</strong>
 
-                    <strong>💰 Business Impact</strong>
-
-                    Targeted afternoon scheduling for specific demographics
-                    projected to drop the no-show rate by 12%.
-
+                  Targeted afternoon scheduling for specific demographics projected to drop the no-show rate
+                  by 12%.
                 </div>
 
                 <div class="project-actions">
+                  <a
+                    href="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI/blob/main/Screenshot%202026-03-30%20040131.png?raw=true"
+                    target="_blank"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Live Dashboard
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI/blob/main/Screenshot%202026-03-30%20040131.png?raw=true"
-                       target="_blank"
-                       class="btn btn-primary btn-sm">
-                        📈 Live Dashboard
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    GitHub Repo
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        💻 GitHub Repo
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    View Dataset
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📁 View Dataset
-                    </a>
-
-                    <a href="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI#readme"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📝 Case Study
-                    </a>
-
+                  <a
+                    href="https://github.com/Devil85killer/Healthcare-Operations-Analytics-PowerBI#readme"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    Case Study
+                  </a>
                 </div>
-
+              </div>
             </div>
-        </div>
 
+            <!-- PROJECT 6 -->
 
-        <!-- ================================================= -->
-        <!-- PROJECT 6 -->
-        <!-- ================================================= -->
-
-        <div class="project-card">
-
-            <div class="project-visual">
-
+            <div class="project-card">
+              <div class="project-visual">
                 <img
-                    src="https://github.com/Devil85killer/HR-Attrition-Data-Analytics/blob/main/hr_analysis.png?raw=true"
-                    alt="HR Analytics Dashboard">
+                  src="https://raw.githubusercontent.com/Devil85killer/HR-Attrition-Data-Analytics/main/hr_analysis.png"
+                  alt="HR Analytics Dashboard"
+                />
+              </div>
 
-            </div>
-
-            <div class="project-content">
-
-                <h3 class="project-title" style="margin-bottom: 15px;">
-                    HR Attrition & Retention Analytics
-                </h3>
+              <div class="project-content">
+                <h3 class="project-title">HR Attrition & Retention Analytics</h3>
 
                 <div class="meta-strip">
+                  <span>
+                    <b>Tools:</b>
+                    Python EDA, Power BI
+                  </span>
 
-                    <span>
-                        <b>Tools:</b>
-                        Python EDA, Power BI
-                    </span>
+                  <span>
+                    <b>Dataset:</b>
+                    Corporate Employee Data
+                  </span>
 
-                    <span>
-                        <b>Dataset:</b>
-                        Corporate Employee Data
-                    </span>
-
-                    <span>
-                        <b>Domain:</b>
-                        Human Resources
-                    </span>
-
+                  <span>
+                    <b>Domain:</b>
+                    Human Resources
+                  </span>
                 </div>
 
                 <div class="brief-grid">
+                  <div class="brief-item">
+                    <strong>Problem</strong>
 
-                    <div class="brief-item">
+                    Annual attrition exceeding 15% was ballooning recruitment costs and delaying critical R&D
+                    timelines.
+                  </div>
 
-                        <strong>🚨 Problem</strong>
+                  <div class="brief-item">
+                    <strong>Key Insight</strong>
 
-                        Annual attrition exceeding 15% was ballooning recruitment
-                        costs and delaying critical R&D timelines.
-
-                    </div>
-
-                    <div class="brief-item"
-                         style="border-left-color: var(--accent-cyan);">
-
-                        <strong>🔍 Key Insight</strong>
-
-                        The highest flight risk was not driven by title, but by
-                        mid-level R&D employees with high overtime and below-average
-                        salary hikes.
-
-                    </div>
-
+                    The highest flight risk was not driven by title, but by mid-level R&D employees with high
+                    overtime and below-average salary hikes.
+                  </div>
                 </div>
 
                 <div class="impact-box">
+                  <strong>Business Impact</strong>
 
-                    <strong>💰 Business Impact</strong>
-
-                    Provided data-backed justification for a targeted compensation
-                    restructuring model to retain critical domain experts.
-
+                  Provided data-backed justification for a targeted compensation restructuring model to retain
+                  critical domain experts.
                 </div>
 
                 <div class="project-actions">
+                  <a
+                    href="https://github.com/Devil85killer/HR-Attrition-Data-Analytics/blob/main/hr_analysis.png?raw=true"
+                    target="_blank"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Live Dashboard
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/HR-Attrition-Data-Analytics/blob/main/hr_analysis.png?raw=true"
-                       target="_blank"
-                       class="btn btn-primary btn-sm">
-                        📈 Live Dashboard
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/HR-Attrition-Data-Analytics"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    GitHub Repo
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/HR-Attrition-Data-Analytics"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        💻 GitHub Repo
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/HR-Attrition-Data-Analytics/blob/main/HR_Project/WA_Fn-UseC_-HR-Employee-Attrition.csv"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    View Dataset
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/HR-Attrition-Data-Analytics/blob/main/HR_Project/WA_Fn-UseC_-HR-Employee-Attrition.csv"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📁 View Dataset
-                    </a>
-
-                    <a href="https://github.com/Devil85killer/HR-Attrition-Data-Analytics#readme"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📝 Case Study
-                    </a>
-
+                  <a
+                    href="https://github.com/Devil85killer/HR-Attrition-Data-Analytics#readme"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    Case Study
+                  </a>
                 </div>
-
+              </div>
             </div>
-        </div>
 
+            <!-- PROJECT 7 -->
 
-        <!-- ================================================= -->
-        <!-- PROJECT 7 -->
-        <!-- ================================================= -->
-
-        <div class="project-card">
-
-            <div class="project-visual">
-
+            <div class="project-card">
+              <div class="project-visual">
                 <img
-                    src="https://github.com/Devil85killer/Data-Analytics-Portfolio/blob/main/Screenshot%202026-03-30%20051856.png?raw=true"
-                    alt="Olist Dashboard">
+                  src="https://raw.githubusercontent.com/Devil85killer/Data-Analytics-Portfolio/main/Screenshot%202026-03-30%20051856.png"
+                  alt="Olist Dashboard"
+                />
+              </div>
 
-            </div>
-
-            <div class="project-content">
-
-                <h3 class="project-title" style="margin-bottom: 15px;">
-                    Olist E-Commerce Logistics Churn
-                </h3>
+              <div class="project-content">
+                <h3 class="project-title">Olist E-Commerce Logistics Churn</h3>
 
                 <div class="meta-strip">
+                  <span>
+                    <b>Tools:</b>
+                    SQL Joins, Python, Power BI
+                  </span>
 
-                    <span>
-                        <b>Tools:</b>
-                        SQL Joins, Python, Power BI
-                    </span>
+                  <span>
+                    <b>Dataset:</b>
+                    100K+ Rows (5 Tables)
+                  </span>
 
-                    <span>
-                        <b>Dataset:</b>
-                        100K+ Rows (5 Tables)
-                    </span>
-
-                    <span>
-                        <b>Domain:</b>
-                        E-Commerce
-                    </span>
-
+                  <span>
+                    <b>Domain:</b>
+                    E-Commerce
+                  </span>
                 </div>
 
                 <div class="brief-grid">
+                  <div class="brief-item">
+                    <strong>Problem</strong>
 
-                    <div class="brief-item">
+                    A massive drop in repeat buyers was destroying Customer Lifetime Value despite high
+                    initial user acquisition.
+                  </div>
 
-                        <strong>🚨 Problem</strong>
+                  <div class="brief-item">
+                    <strong>Key Insight</strong>
 
-                        A massive drop in repeat buyers was destroying Customer
-                        Lifetime Value despite high initial user acquisition.
-
-                    </div>
-
-                    <div class="brief-item"
-                         style="border-left-color: var(--accent-cyan);">
-
-                        <strong>🔍 Key Insight</strong>
-
-                        Joined 5 disparate tables to prove 85% of churn and
-                        1-star reviews were linked to severe 3PL delivery delays
-                        in 3 specific Northern states.
-
-                    </div>
-
+                    Joined 5 disparate tables to prove 85% of churn and 1-star reviews were linked to severe
+                    3PL delivery delays in 3 specific Northern states.
+                  </div>
                 </div>
 
                 <div class="impact-box">
+                  <strong>Business Impact</strong>
 
-                    <strong>💰 Business Impact</strong>
-
-                    Recommended a shift in 3PL partners for bottlenecked regions,
-                    estimating a potential 12% improvement in repeat purchase rates.
-
+                  Recommended a shift in 3PL partners for bottlenecked regions, estimating a potential 12%
+                  improvement in repeat purchase rates.
                 </div>
 
                 <div class="project-actions">
+                  <a
+                    href="https://github.com/Devil85killer/Data-Analytics-Portfolio/blob/main/Screenshot%202026-03-30%20051856.png?raw=true"
+                    target="_blank"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Live Dashboard
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Data-Analytics-Portfolio/blob/main/Screenshot%202026-03-30%20051856.png?raw=true"
-                       target="_blank"
-                       class="btn btn-primary btn-sm">
-                        📈 Live Dashboard
-                    </a>
+                  <a
+                    href="https://github.com/Devil85killer/Data-Analytics-Portfolio"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    GitHub Repo
+                  </a>
 
-                    <a href="https://github.com/Devil85killer/Data-Analytics-Portfolio"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        💻 GitHub Repo
-                    </a>
-
-                    <a href="https://github.com/Devil85killer/Data-Analytics-Portfolio#readme"
-                       target="_blank"
-                       class="btn btn-outline btn-sm">
-                        📝 Case Study
-                    </a>
-
+                  <a
+                    href="https://github.com/Devil85killer/Data-Analytics-Portfolio#readme"
+                    target="_blank"
+                    class="btn btn-outline btn-sm"
+                  >
+                    Case Study
+                  </a>
                 </div>
-
+              </div>
             </div>
+          </div>
         </div>
+      </section>
 
+      <!-- About me -->
+      <section id="about" aria-labelledby="about-title">
+        <div class="bio">
+          <h2 id="about-title">About me<span>.</span></h2>
+          <p>
+            I’m Jogesh Sahu, a data analyst in Bengaluru with 3 years of experience in banking and credit risk
+            analytics.
+          </p>
+          <p>
+            For Queensland Country Bank, I track how often credit card accounts move from 30 to 60 or 90 days
+            past due. I also monitor first payment defaults, charge-offs and recoveries.
+          </p>
+          <p>
+            I compare credit utilisation, outstanding balances and repayment history across customer groups to
+            spot early signs of risk.
+          </p>
+          <p>
+            I built dashboards for the risk team and automated data checks and monthly reports. This improved
+            portfolio monitoring efficiency by
+            <strong>20%</strong>
+            and reduced manual reporting effort by
+            <strong>30%</strong>.
+          </p>
+          <div class="bio-links">
+            <a class="contact" href="#contact">Get in touch</a>
+            <a class="work-link" href="#projects">View my projects</a>
+          </div>
+        </div>
+        <div class="badge-hanger">
+          <div class="badge">
+            <small>Jogesh Sahu</small>
+            <span>Credit Risk Analytics</span>
+          </div>
+        </div>
+      </section>
 
-    </div>
+      <!-- Technical skills -->
+      <section id="skills">
+        <h2>Technical skills<span>.</span></h2>
+        <div class="skills-grid">
+          <article class="skill-item">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              fill="none"
+            >
+              <path d="M4 18V5m0 13h17M7 13l4-5 4 3 5-7m-5 0h5v5" />
+            </svg>
+            <div>
+              <h3>Credit risk analytics</h3>
+              <p>
+                Delinquency, roll rates, first payment default, charge-offs and recoveries. Cohort, vintage
+                and months-on-book analysis.
+              </p>
+            </div>
+          </article>
+          <article class="skill-item">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              fill="none"
+            >
+              <path d="M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8 11l3 3 5-6" />
+            </svg>
+            <div>
+              <h3>Risk modelling & validation</h3>
+              <p>
+                Probability of default (PD), loss given default (LGD), exposure at default (EAD) and IFRS 9
+                expected credit loss (ECL).
+              </p>
+            </div>
+          </article>
+          <article class="skill-item">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              fill="none"
+            >
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" />
+            </svg>
+            <div>
+              <h3>Data management</h3>
+              <p>
+                SQL extraction, ETL, data cleaning, reconciliation, validation and governance across banking
+                systems.
+              </p>
+            </div>
+          </article>
+          <article class="skill-item">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              fill="none"
+            >
+              <rect x="2" y="3" width="20" height="17" rx="2" />
+              <path d="M3 9h18M10 9v11M14 16v-2m4 2v-4" />
+            </svg>
+            <div>
+              <h3>Business intelligence</h3>
+              <p>
+                Exploratory analysis, Excel modelling, Power BI dashboards, MIS reporting and workflow
+                automation.
+              </p>
+            </div>
+          </article>
+          <article class="skill-item">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              fill="none"
+            >
+              <circle cx="12" cy="5" r="3" />
+              <circle cx="5" cy="19" r="3" />
+              <circle cx="19" cy="19" r="3" />
+              <path d="M12 8v4M5 16v-4h14v4" />
+            </svg>
+            <div>
+              <h3>Machine learning</h3>
+              <p>
+                Feature engineering, linear and logistic regression, decision trees, random forests and
+                XGBoost.
+              </p>
+            </div>
+          </article>
+          <article class="skill-item">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              fill="none"
+            >
+              <path
+                d="M10 3l2.4 6.5L19 12l-6.6 2.5L10 21l-2.4-6.5L1 12l6.6-2.5L10 3ZM19 1v6m-3-3h6m-2 12v5m-2.5-2.5h5"
+              />
+            </svg>
+            <div>
+              <h3>AI & generative AI</h3>
+              <p>
+                Large language models (LLMs), Claude integration, APIs and AI extensions for SQL, Python and
+                documentation.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
 
+      <!-- Technology stack -->
+      <section id="stack">
+        <h2>My tech stack<span>.</span></h2>
+        <ul class="tool-grid">
+          <li class="tool" style="--tint: #ff5965">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <ellipse cx="24" cy="10" rx="17" ry="6" />
+              <path d="M7 15q17 10 34 0v8q-17 11-34 0zm0 12q17 10 34 0v8q-17 12-34 0z" />
+            </svg>
+            <b>SQL Server</b>
+            <span>Queries & ETL</span>
+          </li>
+          <li class="tool" style="--tint: #ffd859">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <path
+                d="M24 4q-10 0-10 6v5h11v2H9q-6 0-6 9t7 9h3v-5q0-6 6-6h12q5 0 5-6v-8q0-6-12-6Z"
+                fill="#5aa5eb"
+              />
+              <circle cx="19" cy="10" r="1.8" fill="#111326" />
+              <g transform="rotate(180 24 24)">
+                <path
+                  d="M24 4q-10 0-10 6v5h11v2H9q-6 0-6 9t7 9h3v-5q0-6 6-6h12q5 0 5-6v-8q0-6-12-6Z"
+                  fill="#ffdb57"
+                />
+                <circle cx="19" cy="10" r="1.8" fill="#111326" />
+              </g>
+            </svg>
+            <b>Python</b>
+            <span>Data analysis</span>
+          </li>
+          <li class="tool" style="--tint: #57aaff">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <g transform="rotate(-19 24 24)">
+                <path
+                  d="M39 14C40 1 10 1 10 15s28 7 28 19S9 49 9 34"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M20 13q13 1 17 9M28 36q-14-2-18-11"
+                  fill="none"
+                  stroke="#b8ddff"
+                  stroke-width="2.3"
+                />
+              </g>
+            </svg>
+            <b>SAS</b>
+            <span>Statistics</span>
+          </li>
+          <li class="tool" style="--tint: #f8c433">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <rect x="25" y="3" width="16" height="42" fill="#ffe27c" rx="3" />
+              <rect x="15" y="13" width="15" height="32" fill="#f4bb24" rx="3" />
+              <rect x="5" y="24" width="15" height="21" fill="#df940e" rx="3" />
+            </svg>
+            <b>Power BI</b>
+            <span>Visualisation</span>
+          </li>
+          <li class="tool" style="--tint: #47ce90">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <rect x="13" y="5" width="31" height="38" rx="3" />
+              <path d="M13 15h31v10H13z" fill="#20a26a" />
+              <path d="M13 25h31v9H13z" fill="#147549" />
+              <path d="M13 34h31v7H13z" fill="#125a40" />
+              <rect x="2" y="12" width="25" height="25" rx="2" fill="#147642" />
+              <path d="M9 17l11 15M20 17 9 32" stroke="white" stroke-width="3.3" />
+            </svg>
+            <b>Advanced Excel</b>
+            <span>Modelling</span>
+          </li>
+          <li class="tool" style="--tint: #66d6fc">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <path
+                transform="rotate(0 24 24)"
+                d="M24 4v14l-3.5 2M18 9l6 5 6-5"
+                stroke-width="3.4"
+                stroke="currentColor"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                transform="rotate(60 24 24)"
+                d="M24 4v14l-3.5 2M18 9l6 5 6-5"
+                stroke-width="3.4"
+                stroke="currentColor"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                transform="rotate(120 24 24)"
+                d="M24 4v14l-3.5 2M18 9l6 5 6-5"
+                stroke-width="3.4"
+                stroke="currentColor"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                transform="rotate(180 24 24)"
+                d="M24 4v14l-3.5 2M18 9l6 5 6-5"
+                stroke-width="3.4"
+                stroke="currentColor"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                transform="rotate(240 24 24)"
+                d="M24 4v14l-3.5 2M18 9l6 5 6-5"
+                stroke-width="3.4"
+                stroke="currentColor"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                transform="rotate(300 24 24)"
+                d="M24 4v14l-3.5 2M18 9l6 5 6-5"
+                stroke-width="3.4"
+                stroke="currentColor"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <b>Snowflake</b>
+            <span>Warehousing</span>
+          </li>
+          <li class="tool" style="--tint: #74c4f8">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <path d="M4 9h12l9 11L35 9h9L30 25 44 41H32L23 30 13 41H4l14-16Z" />
+              <path d="M25 20 35 9h9L30 25z" fill="#238bda" />
+            </svg>
+            <b>Alteryx</b>
+            <span>Workflows</span>
+          </li>
+          <li class="tool" style="--tint: #94de74">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <path
+                d="M24 6 13 21 6 38M24 6l11 15 5 17M13 21l7 17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <circle cx="24" cy="6" r="4.7" />
+              <circle cx="13" cy="21" r="4.7" />
+              <circle cx="35" cy="21" r="4.7" />
+              <circle cx="6" cy="38" r="4.7" />
+              <circle cx="20" cy="38" r="4.7" />
+              <circle cx="40" cy="38" r="4.7" />
+            </svg>
+            <b>XGBoost</b>
+            <span>Machine learning</span>
+          </li>
+          <li class="tool" style="--tint: #b9a3ff">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                <path transform="rotate(0 24 24)" d="M16 4v6m8-6v6m8-6v6" />
+                <path transform="rotate(90 24 24)" d="M16 4v6m8-6v6m8-6v6" />
+                <path transform="rotate(180 24 24)" d="M16 4v6m8-6v6m8-6v6" />
+                <path transform="rotate(270 24 24)" d="M16 4v6m8-6v6m8-6v6" />
+                <rect x="10" y="10" width="28" height="28" rx="6" />
+              </g>
+              <path d="M24 13.5 27 21l7.5 3-7.5 3-3 7.5L21 27l-7.5-3 7.5-3Z" />
+            </svg>
+            <b>AI & GenAI</b>
+            <span>LLMs</span>
+          </li>
+          <li class="tool" style="--tint: #ff9061">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <path transform="rotate(0 24 24)" d="M22 24 22.8 3h2.4L26 24Z" />
+              <path transform="rotate(20 24 24)" d="M22 24 22.8 4h2.4L26 24Z" />
+              <path transform="rotate(40 24 24)" d="M22 24 22.8 5h2.4L26 24Z" />
+              <path transform="rotate(60 24 24)" d="M22 24 22.8 3h2.4L26 24Z" />
+              <path transform="rotate(80 24 24)" d="M22 24 22.8 4h2.4L26 24Z" />
+              <path transform="rotate(100 24 24)" d="M22 24 22.8 5h2.4L26 24Z" />
+              <path transform="rotate(120 24 24)" d="M22 24 22.8 3h2.4L26 24Z" />
+              <path transform="rotate(140 24 24)" d="M22 24 22.8 4h2.4L26 24Z" />
+              <path transform="rotate(160 24 24)" d="M22 24 22.8 5h2.4L26 24Z" />
+              <path transform="rotate(180 24 24)" d="M22 24 22.8 3h2.4L26 24Z" />
+              <path transform="rotate(200 24 24)" d="M22 24 22.8 4h2.4L26 24Z" />
+              <path transform="rotate(220 24 24)" d="M22 24 22.8 5h2.4L26 24Z" />
+              <path transform="rotate(240 24 24)" d="M22 24 22.8 3h2.4L26 24Z" />
+              <path transform="rotate(260 24 24)" d="M22 24 22.8 4h2.4L26 24Z" />
+              <path transform="rotate(280 24 24)" d="M22 24 22.8 5h2.4L26 24Z" />
+              <path transform="rotate(300 24 24)" d="M22 24 22.8 3h2.4L26 24Z" />
+              <path transform="rotate(320 24 24)" d="M22 24 22.8 4h2.4L26 24Z" />
+              <path transform="rotate(340 24 24)" d="M22 24 22.8 5h2.4L26 24Z" />
+            </svg>
+            <b>Claude</b>
+            <span>AI integration</span>
+          </li>
+          <li class="tool" style="--tint: #65ddd8">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <path
+                d="M15 13 4 24l11 11m18-22 11 11-11 11M28 6l-8 36"
+                stroke="currentColor"
+                stroke-width="4"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <b>APIs</b>
+            <span>AI extensions</span>
+          </li>
+          <li class="tool" style="--tint: #5695ff">
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <path d="M15 5h28v27q-10 0-10-11v-6h-7Q15 15 15 5Z" fill="#81b1ff" />
+              <path d="M8 13h27v27q-10 0-10-11v-6h-7Q8 23 8 13Z" />
+              <path d="M3 21h24v24q-10 0-10-11v-3h-4Q3 31 3 21Z" fill="#2c73ee" />
+            </svg>
+            <b>Jira</b>
+            <span>Agile delivery</span>
+          </li>
+        </ul>
+      </section>
 
-    <!-- FOOTER -->
-    <footer>
+      <!-- Contact form and profile links -->
+      <footer id="contact">
+        <h2>Contact<span>.</span></h2>
+        <form>
+          <label>
+            Name
+            <input required name="name" autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input required name="email" type="email" autocomplete="email" />
+          </label>
+          <label>
+            Message
+            <textarea required name="message" rows="4"></textarea>
+          </label>
+          <button class="primary">
+            Open email draft
+            <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8" fill="none" />
+            </svg>
+          </button>
+        </form>
+        <div class="socials">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sahujogesh143@gmail.com">
+            sahujogesh143@gmail.com
+            <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8" fill="none" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/jogesh-sahu-360377260">
+            LinkedIn
+            <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8" fill="none" />
+            </svg>
+          </a>
+          <a href="https://github.com/Devil85killer">
+            GitHub
+            <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8" fill="none" />
+            </svg>
+          </a>
+          <a href="#top">
+            Back to top
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 18V3m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+          </a>
+        </div>
+      </footer>
+    </main>
 
-        <p>
-            &copy; 2026 Jogesh Sahu | Data Analyst Portfolio
-        </p>
+    <!-- Interactive sections and project gallery -->
+    <script>
+      const motion = !matchMedia("(prefers-reduced-motion:reduce)").matches && "animate" in Element.prototype;
+      const c = document.querySelector("#dust"),
+        ctx = c.getContext("2d");
+      let stars = Array.from({ length: 95 }, () => [Math.random(), Math.random(), Math.random() * 2.1 + 0.4]);
+      function resize() {
+        c.width = innerWidth;
+        c.height = innerHeight;
+        paint(0);
+      }
+      function paint(t) {
+        ctx.shadowBlur = 0;
+        ctx.clearRect(0, 0, c.width, c.height);
+        if (scrollY < 10) return;
+        for (let j = 0; j < 6; j++) {
+          let x = (0.5 + 0.48 * Math.cos(t * 0.00032 + j * 4)) * c.width,
+            y = (0.5 + 0.41 * Math.sin(t * 0.00027 + j * 2)) * c.height,
+            r = 70 + j * 13;
+          let g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, "#ff003971");
+          g.addColorStop(0.14, "#cf00354a");
+          g.addColorStop(1, "#c3013300");
+          ctx.fillStyle = g;
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+        for (const [x, y, r] of stars) {
+          let a = x * c.width + Math.sin(t * 0.0005 + y * 50) * 18,
+            b = ((y + 1 - ((t * 0.000025 * r) % 1)) % 1) * c.height;
+          ctx.fillStyle = "rgba(255,28,74," + (0.46 + 0.32 * Math.sin(t * 0.002 + x * 45)) + ")";
+          ctx.shadowColor = "#ff0033";
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.arc(a, b, r, 0, 7);
+          ctx.fill();
+        }
+      }
+      resize();
+      addEventListener("resize", resize);
+      if (motion) {
+        let last = 0;
+        function tick(t) {
+          if (scrollY > 5 && t - last > 40 && !document.hidden && !motionQuery.matches) {
+            paint(t);
+            last = t;
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      document.querySelectorAll(".project-card").forEach((card, i) => {
+        card.style.setProperty("--offset", ((i % 3) - 1) * 95 + "px");
+        card.style.setProperty("--wait", (i % 3) * 0.1 + "s");
+        const content = card.querySelector(".project-content"),
+          title = card.querySelector("h3"),
+          visual = card.querySelector(".project-visual");
+        const dialog = document.createElement("dialog");
+        dialog.setAttribute("aria-label", title.textContent.trim());
+        dialog.innerHTML = '<button class="close" aria-label="Close">×</button>';
+        dialog.append(visual.querySelector("img").cloneNode(), content.cloneNode(true));
+        document.body.append(dialog);
+        content.replaceChildren(title);
+        const open = document.createElement("button");
+        open.className = "open";
+        open.innerHTML =
+          'View case study  <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
+        content.append(open);
+        open.setAttribute("aria-label", "View case study for " + title.textContent.trim());
+        visual.style.cursor = "pointer";
+        visual.onclick = open.onclick = () => {
+          finishGallery();
+          dialog.showModal();
+          dialog.scrollTop = 0;
+          showDetail(dialog, i);
+        };
+        dialog.querySelector("button").onclick = () => dialog.close();
+        dialog.onclick = (e) => {
+          if (e.target === dialog) dialog.close();
+        };
+      });
+      document.querySelectorAll("a[target]").forEach((a) => (a.rel = "noopener"));
+      const $ = (s) => document.querySelector(s),
+        all = (s) => Array.from(document.querySelectorAll(s));
+      const head = $("header"),
+        portrait = $(".portrait"),
+        gallery = $("#projects"),
+        stage = $(".stage"),
+        cards = all(".project-card"),
+        panes = all(".pane");
+      $(".badge").prepend(portrait.firstElementChild.cloneNode());
+      if (motion)
+        $(".badge").onpointermove = (e) => {
+          let r = e.currentTarget.getBoundingClientRect(),
+            x = (e.clientX - r.left) / r.width - 0.5;
+          e.currentTarget.style.cssText = "--ry:" + x * 42 + "deg;--rz:" + x * 24 + "deg";
+        };
+      $(".badge").onpointerleave = (e) => e.currentTarget.removeAttribute("style");
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        let f = new FormData(e.target);
+        location.href =
+          "mailto:sahujogesh143@gmail.com?subject=" +
+          encodeURIComponent("Portfolio enquiry from " + f.get("name")) +
+          "&body=" +
+          encodeURIComponent(f.get("message") + "\n\n" + f.get("name") + " · " + f.get("email"));
+      };
+      const clamp = (x) => Math.min(1, Math.max(0, x));
+      /* Small screens keep all six destinations available. */
+      const menu = $("#nav-toggle"),
+        navList = $("#nav-list");
+      function setMenu(visible) {
+        navList.classList.toggle("menu-open", visible);
+        menu.setAttribute("aria-expanded", String(visible));
+      }
+      menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#nav-toggle")) setMenu(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+      document.addEventListener("focusin", (e) => {
+        if (!e.target.closest("nav")) setMenu(false);
+      });
+      const easeOut = "cubic-bezier(.16,.8,.24,1)";
+      const groupJobs = new WeakMap();
+      const session = new Map();
+      const phaseMap = new Map();
+      const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+      const animateOK = () => motion && !motionQuery.matches;
+      function play(el, frames, duration, delay = 0, easing = easeOut, group = el) {
+        if (!el || !animateOK()) return;
+        const a = el.animate(frames, { duration, delay, fill: "backwards", easing });
+        let jobs = groupJobs.get(group);
+        if (!jobs) {
+          jobs = new Set();
+          groupJobs.set(group, jobs);
+        }
+        jobs.add(a);
+        a.oncancel = a.onfinish = () => jobs.delete(a);
+        return a;
+      }
+      function stopGroup(el) {
+        const jobs = groupJobs.get(el);
+        if (jobs) {
+          jobs.forEach((job) => job.cancel());
+          jobs.clear();
+        }
+      }
+      function from(el, initial, duration, delay = 0, group = el) {
+        return play(
+          el,
+          [
+            { opacity: 0, transform: initial },
+            { opacity: 1, transform: "none" },
+          ],
+          duration,
+          delay,
+          easeOut,
+          group,
+        );
+      }
+      const slideTitle = (el, direction = 1, delay = 0) =>
+        play(
+          el,
+          [
+            { clipPath: "inset(0 0 100% 0)", opacity: 0, transform: "translateY(" + direction * 32 + "px)" },
+            { clipPath: "inset(0 0 0% 0)", opacity: 1, transform: "translateY(0)" },
+          ],
+          720,
+          delay,
+        );
+      function watch(el, enter, leave, amount = 0) {
+        if (!el || !animateOK()) return;
+        phaseMap.set(el, { enter, leave, amount });
+        measureMotion(el);
+      }
+      // Measure layout coordinates, not animated client rectangles. A swinging or
+      // sliding element cannot accidentally trigger its own entrance a second time.
+      function measureMotion(el) {
+        let top = 0;
+        for (let p = el; p; p = p.offsetParent) top += p.offsetTop;
+        const box = phaseMap.get(el);
+        box.top = top;
+        box.bottom = top + el.offsetHeight;
+        box.trigger = Math.min(el.offsetHeight, innerHeight - 64) * box.amount;
+      }
+      function updateSections() {
+        if (!animateOK()) return;
+        const y1 = scrollY + 62,
+          y2 = scrollY + innerHeight;
+        phaseMap.forEach((box, el) => {
+          const overlap = Math.min(y2, box.bottom) - Math.max(y1, box.top);
+          if (overlap < -8 && session.has(el)) {
+            session.delete(el);
+            stopGroup(el);
+            if (box.leave) box.leave();
+          } else if (overlap > box.trigger && !session.has(el)) {
+            session.set(el, true);
+            box.enter(el);
+          }
+        });
+      }
+      function calibrate() {
+        phaseMap.forEach((_, el) => measureMotion(el));
+        updateSections();
+      }
+      /* Intro — the glass opens first. The portrait, name and controls then align. */
+      let firstHero = true;
+      watch(head, () => {
+        const opening = firstHero && !location.hash && scrollY < 2 && !!$("#glass");
+        const wait = opening ? 630 : 0;
+        firstHero = false;
+        const name = $(".intro h1");
+        play(
+          name,
+          [
+            { opacity: 0, clipPath: "inset(0 100% 0 0)", transform: "translateX(-55px) skewX(-9deg)" },
+            { opacity: 1, clipPath: "inset(0 0% 0 0)", transform: "translateX(0) skewX(0)" },
+          ],
+          820,
+          wait + 65,
+          easeOut,
+          head,
+        );
+        from($(".intro .status"), "translateY(-18px)", 520, wait, head);
+        from($(".intro h2"), "translateX(-35px)", 600, wait + 155, head);
+        from($(".intro p"), "translateY(20px)", 650, wait + 220, head);
+        all(".intro .actions a").forEach((a, i) =>
+          from(a, "translateY(18px) scale(.9)", 570, wait + 290 + i * 80, head),
+        );
+        play(
+          $(".portrait img"),
+          [
+            { opacity: 0, transform: "translate(12%,8%) scale(1.09)" },
+            { opacity: 1, transform: "none" },
+          ],
+          900,
+          wait,
+          easeOut,
+          head,
+        );
+      });
+      /* Counters and work history — the numbers roll up, then each row opens. */
+      const totals = all("aside b").map((el) => el.textContent.trim());
+      let statsFrame = 0;
+      function endCount() {
+        cancelAnimationFrame(statsFrame);
+        all("aside b").forEach((b, i) => (b.textContent = totals[i]));
+      }
+      watch(
+        $("aside"),
+        (bar) => {
+          const numbers = all("aside b");
+          all("aside div").forEach((el, i) =>
+            from(el, "perspective(480px) rotateX(-65deg) translateY(16px)", 700, 85 * i, bar),
+          );
+          const start = performance.now();
+          function count(t) {
+            numbers.forEach((el, i) => {
+              const p = clamp((t - start - i * 85) / 1050);
+              const u = 1 - (1 - p) ** 2;
+              el.textContent =
+                p === 1 ? totals[i] : i === 2 ? Math.floor(u * 999) + "K" : Math.floor(Number(totals[i]) * u);
+            });
+            if (t - start < 1230) statsFrame = requestAnimationFrame(count);
+            else endCount();
+          }
+          statsFrame = requestAnimationFrame(count);
+        },
+        endCount,
+        0.2,
+      );
+      watch($("#experience h2"), (el) => slideTitle(el));
+      watch($(".experience-card"), (el) => {
+        play(
+          el,
+          [
+            { opacity: 0.1, clipPath: "inset(0 70% 0 0 round 18px)" },
+            { opacity: 1, clipPath: "inset(0 0% 0 0 round 18px)" },
+          ],
+          620,
+          0,
+          easeOut,
+          el,
+        );
+        from($(".exp-header"), "translateX(-30px)", 650, 50, el);
+        from($(".exp-company"), "translateX(-20px)", 650, 125, el);
+      });
+      all(".exp-list li").forEach((row, i) =>
+        watch(row, (el) => {
+          from(el, "translateX(" + (innerWidth < 710 ? 28 : 58) + "px)", 600, 70 * (i % 3));
+          from(el.querySelector("b"), "translateX(-30px)", 570, 60, el);
+        }),
+      );
+      /* Projects — a distant horizontal line, a forward pass, then the grid. */
+      const grid = $(".grid");
+      const skip = document.createElement("button");
+      skip.type = "button";
+      skip.className = "skipgrid";
+      skip.textContent = "Show all projects";
+      skip.hidden = true;
+      stage.insertBefore(skip, grid);
+      let galleryRunning = false;
+      function finishGallery() {
+        galleryRunning = false;
+        stopGroup(grid);
+        skip.hidden = true;
+        grid.classList.remove("in-flight", "ready-to-fly");
+        cards.forEach((el) => el.style.removeProperty("z-index"));
+      }
+      skip.onclick = finishGallery;
+      grid.addEventListener("focusin", finishGallery);
+      function launchGallery() {
+        finishGallery();
+        if (!animateOK()) return;
+        galleryRunning = true;
+        skip.hidden = false;
+        grid.classList.add("in-flight");
+        const w = grid.clientWidth,
+          h = grid.offsetHeight;
+        const compact = w < 670,
+          interval = compact ? 245 : 360,
+          travel = compact ? 840 : 1130;
+        const allPositions = cards.map((el) => [
+          el.offsetLeft + el.offsetWidth / 2,
+          el.offsetTop + el.offsetHeight / 2,
+          el.offsetWidth,
+        ]);
+        cards.forEach((card, i) => {
+          const [x, y, cw] = allPositions[i];
+          const dx = w / 2 - x,
+            dy = h * 0.45 - y;
+          const lane = (i - 3) * w * 0.125;
+          const zoom = Math.min(compact ? 1.42 : 1.6, (0.82 * w) / cw);
+          const start = 300 + i * interval;
+          const duration = start + travel;
+          const pose = (x, y, angle, scale) =>
+            "perspective(950px) translate3d(" +
+            x +
+            "px," +
+            y +
+            "px,0) rotateY(" +
+            angle +
+            "deg) scale(" +
+            scale +
+            ")";
+          const side = i % 2 ? -1 : 1;
+          const a = play(
+            card,
+            [
+              { offset: 0, opacity: 0, transform: pose(dx + lane, dy - h * 0.2, 68, 0.025), zIndex: 1 },
+              {
+                offset: 200 / duration,
+                opacity: 0.76,
+                transform: pose(dx + lane, dy - h * 0.16, 52, 0.16),
+                zIndex: 2,
+              },
+              {
+                offset: start / duration,
+                opacity: 0.88,
+                transform: pose(dx + lane, dy - h * 0.16, 52, 0.16),
+                zIndex: 3,
+                easing: "cubic-bezier(.25,.48,.24,.99)",
+              },
+              {
+                offset: (start + 0.395 * travel) / duration,
+                opacity: 1,
+                transform: pose(dx + w * 0.035 * side, dy, side * 9, zoom),
+                zIndex: 15 + i,
+              },
+              {
+                offset: (start + 0.505 * travel) / duration,
+                opacity: 1,
+                transform: pose(dx, dy, 0, zoom * 0.99),
+                zIndex: 15 + i,
+                easing: "cubic-bezier(.34,.72,.38,1)",
+              },
+              { offset: 1, opacity: 1, transform: pose(0, 0, 0, 1), zIndex: 1 },
+            ],
+            duration,
+            0,
+            "linear",
+            grid,
+          );
+          if (i === cards.length - 1 && a)
+            a.finished
+              .then(() => {
+                if (galleryRunning) finishGallery();
+              })
+              .catch(() => {});
+        });
+      }
+      if (animateOK()) {
+        grid.classList.add("ready-to-fly");
+        watch(
+          grid,
+          launchGallery,
+          () => {
+            finishGallery();
+            if (animateOK()) grid.classList.add("ready-to-fly");
+          },
+          0.2,
+        );
+      }
+      watch($(".stage h2"), (el) => from(el, "perspective(700px) translateZ(-200px) rotateX(-28deg)", 720));
+      function showDetail(dialog, i) {
+        stopGroup(dialog);
+        play(
+          dialog,
+          [
+            {
+              opacity: 0,
+              transform:
+                "perspective(1100px) translateY(5%) rotateY(" + (i % 2 ? -11 : 11) + "deg) scale(.84)",
+            },
+            { opacity: 1, transform: "none" },
+          ],
+          430,
+          0,
+          easeOut,
+          dialog,
+        );
+        from(dialog.querySelector(".project-content"), "translateY(22px)", 475, 100, dialog);
+      }
+      /* The hanging photograph has a damped pendulum entrance, followed by pointer tilt. */
+      watch($("#about h2"), (el) => slideTitle(el, -1));
+      all(".bio p,.bio-links").forEach((el, i) =>
+        watch(el, (node) => from(node, "translateX(-32px)", 690, 75 * i)),
+      );
+      watch(
+        $(".badge-hanger"),
+        (el) =>
+          play(
+            el,
+            [
+              { offset: 0, opacity: 0, transform: "translateY(-28px) rotate(-28deg)" },
+              { offset: 0.22, opacity: 1, transform: "translateY(0) rotate(17deg)" },
+              { offset: 0.44, transform: "rotate(-10deg)" },
+              { offset: 0.63, transform: "rotate(6deg)" },
+              { offset: 0.8, transform: "rotate(-2.6deg)" },
+              { offset: 1, transform: "rotate(0)" },
+            ].map((k) => ({ ...k, easing: "ease-in-out" })),
+            1960,
+            45,
+            "linear",
+          ),
+        null,
+        0.12,
+      );
+      /* Technical skills slide in from opposite sides. Tech icons flip up in a wave. */
+      watch($("#skills h2"), (el) =>
+        play(
+          el,
+          [
+            { opacity: 0, letterSpacing: ".1em", transform: "translateY(20px)" },
+            { opacity: 1, letterSpacing: "-.057em", transform: "none" },
+          ],
+          690,
+        ),
+      );
+      all(".skill-item").forEach((el, i) =>
+        watch(el, (node) => {
+          const n = innerWidth < 701 ? 0 : i % 2;
+          const dir = i % 2 ? 1 : -1;
+          from(
+            node,
+            "perspective(700px) translateX(" + dir * 55 + "px) rotateY(" + dir * -22 + "deg)",
+            660,
+            n * 90,
+          );
+          play(
+            node.querySelector("svg"),
+            [
+              { opacity: 0, transform: "rotate(-42deg) scale(.6)" },
+              { opacity: 1, transform: "rotate(0deg) scale(1)" },
+            ],
+            570,
+            n * 90 + 120,
+            easeOut,
+            node,
+          );
+        }),
+      );
+      watch($("#stack h2"), (el) => from(el, "scale(.78) translateY(30px)", 640));
+      all(".tool").forEach((el, i) =>
+        watch(el, (node) => {
+          const cols = getComputedStyle($(".tool-grid")).gridTemplateColumns.split(" ").length;
+          const lag = 75 * (i % cols) + (Math.floor(i / cols) % 2) * 90;
+          play(
+            node,
+            [
+              { opacity: 0, transform: "perspective(500px) rotateX(72deg) translateY(28px) scale(.83)" },
+              {
+                opacity: 1,
+                transform: "perspective(500px) rotateX(-7deg) translateY(-4px) scale(1.025)",
+                offset: 0.69,
+              },
+              { opacity: 1, transform: "none" },
+            ],
+            680,
+            lag,
+            easeOut,
+          );
+          from(node.querySelector("svg"), "translateY(10px) scale(.53)", 620, lag + 95, node);
+        }),
+      );
+      /* Contact unfolds from its centre, then the fields and links enter in order. */
+      watch($("#contact h2"), (el) =>
+        play(
+          el,
+          [
+            { opacity: 0.15, clipPath: "inset(0 50% 0 50%)" },
+            { opacity: 1, clipPath: "inset(0 0% 0 0%)" },
+          ],
+          630,
+        ),
+      );
+      watch($("form"), (el) => {
+        play(
+          el,
+          [
+            { opacity: 0, transform: "perspective(950px) rotateX(-16deg) scale(.9) translateY(40px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          710,
+        );
+        all("form label,form button").forEach((item, i) =>
+          from(item, "translateY(23px)", 560, 120 + i * 90, el),
+        );
+      });
+      watch($(".socials"), (el) =>
+        all(".socials a").forEach((a, i) => from(a, "translateY(18px)", 520, i * 70, el)),
+      );
+      const anchors = all('nav a[href^="#"]');
+      const dest = anchors.map((a) => $(a.getAttribute("href")));
+      function move() {
+        updateSections();
+        let index = 0;
+        dest.forEach((el, i) => {
+          if (i && el.getBoundingClientRect().top <= innerHeight * 0.36) index = i;
+        });
+        if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) index = dest.length - 1;
+        anchors.forEach((a, i) => {
+          if (i === index) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+        if (!animateOK()) return;
+        const q = clamp((scrollY / head.offsetHeight) * 1.48);
+        panes.forEach(
+          (p, i) =>
+            (p.style.transform =
+              "translate(" +
+              (i % 2 ? 1 : -1) * q * 75 +
+              "%," +
+              (i < 2 ? -1 : 1) * q * 64 +
+              "%) rotate(" +
+              q * (i - 2) * 18 +
+              "deg)"),
+        );
+        head.style.clipPath = "inset(" + q * 17 + "% " + q * 20 + "% " + q * 34 + "% " + q * 15 + "%)";
+        head.style.opacity = 1 - q * q;
+        portrait.style.transform = "translate(" + q * 55 + "%," + q * 20 + "%) rotate(" + q * 24 + "deg)";
+      }
+      let pendingMotion = false;
+      function queueMove() {
+        if (!pendingMotion) {
+          pendingMotion = true;
+          requestAnimationFrame(() => {
+            pendingMotion = false;
+            move();
+          });
+        }
+      }
+      let lastWidth = innerWidth;
+      addEventListener("resize", () => {
+        if (innerWidth !== lastWidth) {
+          finishGallery();
+          lastWidth = innerWidth;
+          setMenu(false);
+        }
+        calibrate();
+        queueMove();
+      });
+      addEventListener("scroll", queueMove, { passive: true });
+      motionQuery.addEventListener("change", (e) => {
+        if (e.matches) {
+          document.getAnimations().forEach((a) => a.cancel());
+          endCount();
+          finishGallery();
+          head.style.cssText = "";
+          portrait.style.cssText = "";
+          panes.forEach((p) => (p.style.cssText = ""));
+          ctx.clearRect(0, 0, c.width, c.height);
+        }
+      });
+      move();
 
-    </footer>
+      document.fonts.ready.then(calibrate);
+      if (window.ResizeObserver) {
+        const sizes = new ResizeObserver(() => calibrate());
+        sizes.observe(document.querySelector("main"));
+        sizes.observe(head);
+      }
+    </script>
 
-</body>
+    <!-- Opening glass animation -->
+    <script>
+      /* The first view is a flat sheet of smoked glass. The crack map below and
+   all the flying pieces share the same vertices and the same surface. */
+      function revealPortfolio() {
+        const frame = document.getElementById("glass");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+        if (!frame || reduce.matches || location.hash || scrollY > 2 || !Element.prototype.animate) {
+          frame?.remove();
+          return;
+        }
+        const events = new AbortController();
+        let guard, profileIn;
+        function done() {
+          events.abort();
+          clearTimeout(guard);
+          profileIn?.cancel();
+          frame.remove();
+        }
+        try {
+          const W = frame.clientWidth,
+            H = frame.clientHeight,
+            S = Math.min(W, H);
+          if (!S) return done();
+          for (const type of ["wheel", "touchstart", "keydown", "pointerdown", "pagehide", "hashchange"]) {
+            addEventListener(type, done, { passive: true, signal: events.signal });
+          }
+          reduce.addEventListener("change", done, { signal: events.signal });
+          addEventListener(
+            "resize",
+            () => {
+              if (Math.abs(innerWidth - W) > 35) done();
+            },
+            { signal: events.signal },
+          );
+          guard = setTimeout(done, 3400);
+          const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(2600000 / (W * H)));
+          const X = W * 0.5,
+            Y = H * 0.49;
+          let seed = 87213;
+          const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+          const range = (a, b) => a + (b - a) * rand();
+          const pair = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+          const schedule = [];
+          function effect(el, frames, delay, duration, easing = "linear") {
+            schedule.push([el, frames, { delay, duration, easing, fill: "both" }]);
+          }
+          function layer(width, height, l = 0, t = 0) {
+            const el = document.createElement("canvas");
+            el.width = Math.ceil(width * dpr);
+            el.height = Math.ceil(height * dpr);
+            el.style.cssText =
+              "width:" +
+              el.width / dpr +
+              "px;height:" +
+              el.height / dpr +
+              "px;left:" +
+              l +
+              "px;top:" +
+              t +
+              "px";
+            const g = el.getContext("2d");
+            g.scale(dpr, dpr);
+            g.translate(-l, -t);
+            frame.appendChild(el);
+            return g;
+          }
+          function path(g, pts) {
+            g.beginPath();
+            g.moveTo(...pts[0]);
+            for (let i = 1; i < pts.length; i++) g.lineTo(...pts[i]);
+          }
+          function haze(g, x, y, r, color) {
+            const glow = g.createRadialGradient(x, y, 0, x, y, r);
+            glow.addColorStop(0, color);
+            glow.addColorStop(1, "rgba(110,0,23,0)");
+            g.fillStyle = glow;
+            g.fillRect(x - r, y - r, 2 * r, 2 * r);
+          }
+          const base = layer(W, H);
+          const tint = base.createLinearGradient(0, 0, W, H);
+          ["#1c1d2a", "#090912", "#120c15", "#080910", "#21101f"].forEach((color, i) =>
+            tint.addColorStop(i / 4, color),
+          );
+          base.fillStyle = tint;
+          base.fillRect(0, 0, W, H);
+          haze(base, W * 0.85, H * 0.18, W * 0.6, "#93102f6a");
+          haze(base, W * 0.07, H * 0.91, W * 0.55, "#a9002d59");
+          // Oblique reflections in the glass, with a hairline crimson edge.
+          base.save();
+          base.translate(X, Y);
+          base.rotate(-0.38);
+          const D = Math.hypot(W, H);
+          for (const y of [-S * 0.43, -S * 0.29, S * 0.275, S * 0.38]) {
+            const band = base.createLinearGradient(0, y, 0, y + S * 0.14);
+            band.addColorStop(0, "#c9c8e509");
+            band.addColorStop(1, "#88657900");
+            base.fillStyle = band;
+            base.fillRect(-D, y, 2 * D, S * 0.14);
+            const line = base.createLinearGradient(-D * 0.52, 0, D * 0.52, 0);
+            line.addColorStop(0, "#ff174300");
+            line.addColorStop(0.26, "#ff174359");
+            line.addColorStop(0.49, "#fff0f425");
+            line.addColorStop(0.7, "#ff17435a");
+            line.addColorStop(1, "#ff174300");
+            base.fillStyle = line;
+            base.fillRect(-D, y, 2 * D, 1);
+          }
+          base.restore();
+          for (let i = 0; i < 100; i++) {
+            base.fillStyle = rand() > 0.4 ? "#ff2a4950" : "#ffced936";
+            base.beginPath();
+            base.arc(rand() * W, rand() * H, rand() * 1.25, 0, Math.PI * 2);
+            base.fill();
+          }
+          // A custom monogram, independent of fonts and network access.
+          base.save();
+          base.translate(X, Y);
+          const size = S * 0.00153;
+          base.scale(size, size);
+          base.transform(1, 0, -0.12, 1, 0, 0);
+          const metal = base.createLinearGradient(0, -53, 0, 56);
+          metal.addColorStop(0, "#ffffff");
+          metal.addColorStop(0.48, "#ebedf2");
+          metal.addColorStop(0.5, "#d2d6e3");
+          metal.addColorStop(1, "#9197ac");
+          base.fillStyle = metal;
+          base.fill(
+            new Path2D(
+              "M-71 -48 H-10 V15 Q-10 48 -43 48 H-55 Q-87 48 -87 16 V11 H-64 V16 Q-64 27 -53 27 H-45 Q-34 27 -34 15 V-27 H-71 Z",
+            ),
+          );
+          base.fill(
+            new Path2D(
+              "M66 -48 V-27 H23 Q16 -27 16 -20 Q16 -14 24 -12 L46 -7 Q69 -2 69 19 Q69 48 39 48 H-1 V27 H36 Q45 27 45 20 Q45 14 37 12 L16 7 Q-7 2 -7 -20 Q-7 -48 23 -48 Z",
+            ),
+          );
+          base.shadowColor = "#f81440";
+          base.shadowBlur = 18;
+          base.fillStyle = "#ff214d";
+          base.fillRect(77, 27, 21, 21);
+          base.restore();
+          // Divide the sheet into irregular rings around one impact point.
+          const corners = [
+              [0, 0],
+              [W, 0],
+              [W, H],
+              [0, H],
+              [0, 0],
+            ],
+            rim = [];
+          for (let f = 0; f < 4; f++) {
+            const n = (f % 2 ? H : W) > S * 1.3 ? 6 : 4;
+            for (let i = 0; i < n; i++)
+              rim.push(pair(corners[f], corners[f + 1], (i ? i + range(-0.32, 0.32) : 0) / n));
+          }
+          const rings = [0, 0.054, 0.17, 0.39, 0.68, 1].map((t) =>
+            rim.map(([x, y]) => {
+              if (t === 1) return [x, y];
+              const k = t * range(0.77, 1.23);
+              const jitter = k * S * 0.052;
+              return [X + (x - X) * k + jitter * range(-1, 1), Y + (y - Y) * k + jitter * range(-1, 1)];
+            }),
+          );
+          const facets = [];
+          const cracks = layer(W, H);
+          function edge(a, b, radial) {
+            path(cracks, [a, b]);
+            cracks.lineWidth = radial ? 1.65 : 0.75;
+            cracks.strokeStyle = radial ? "#0a0009da" : "#02010b90";
+            cracks.stroke();
+            cracks.save();
+            cracks.translate(0.85, -0.5);
+            cracks.strokeStyle = rand() > 0.32 ? "#ffb7c9c0" : "#ff365bce";
+            cracks.lineWidth = radial ? 1.1 : 0.65;
+            path(cracks, [a, b]);
+            cracks.stroke();
+            cracks.restore();
+            if (rand() > 0.4) {
+              const p = pair(a, b, range(0.23, 0.71));
+              const dx = (b[1] - a[1]) * 0.18,
+                dy = (a[0] - b[0]) * 0.18;
+              path(cracks, [p, [p[0] + dx * 0.55, p[1] + dy * 0.7], [p[0] + dx, p[1] + dy]]);
+              cracks.lineWidth = 0.65;
+              cracks.strokeStyle = "#ffd2e0ac";
+              cracks.stroke();
+            }
+          }
+          for (let j = 0; j < rings.length - 1; j++) {
+            for (let i = 0; i < rim.length; i++) {
+              const k = (i + 1) % rim.length,
+                a = rings[j][i],
+                b = rings[j + 1][i],
+                d = rings[j][k],
+                e = rings[j + 1][k];
+              edge(a, b, true);
+              if (j) edge(a, d, false);
+              if (!j) facets.push([a, b, e]);
+              else if (rand() < 0.32) {
+                facets.push([a, b, d], [d, b, e]);
+                edge(b, d, false);
+              } else facets.push([a, b, e, d]);
+            }
+          }
+          haze(cracks, X, Y, S * 0.36, "#fa002968");
+          haze(cracks, X, Y, S * 0.078, "#ff5c70ce");
+          haze(cracks, X, Y, S * 0.023, "#fff1e8ee");
+          const light = cracks.createLinearGradient(0, 0, W, 0);
+          ["#fd003400", "#ff043566", "#fff4e9", "#ff00385e", "#f3003000"].forEach((v, i) =>
+            light.addColorStop(i / 4, v),
+          );
+          cracks.fillStyle = light;
+          cracks.fillRect(0, Y - 0.6, W, 1.2);
+          effect(
+            cracks.canvas,
+            [{ clipPath: "circle(0% at 50% 49%)" }, { clipPath: "circle(80% at 50% 49%)" }],
+            235,
+            270,
+            "cubic-bezier(.22,.7,.27,1)",
+          );
+          effect(cracks.canvas, [{ opacity: 1 }, { opacity: 0 }], 560, 110);
+          effect(base.canvas, [{ opacity: 1 }, { opacity: 0 }], 565, 80);
+          frame.style.perspective = D * 1.2 + "px";
+          // Each cutout uses only its bounding box, keeping texture memory bounded.
+          for (const pts of facets) {
+            const xs = pts.map((p) => p[0]),
+              ys = pts.map((p) => p[1]);
+            const l = Math.floor(Math.min(...xs)) - 2,
+              t = Math.floor(Math.min(...ys)) - 2;
+            const w = Math.ceil(Math.max(...xs)) - l + 2,
+              h = Math.ceil(Math.max(...ys)) - t + 2;
+            const u = xs.reduce((a, b) => a + b, 0) / pts.length,
+              v = ys.reduce((a, b) => a + b, 0) / pts.length;
+            const z = layer(w, h, l, t),
+              piece = z.canvas;
+            path(z, pts);
+            z.closePath();
+            z.save();
+            z.clip();
+            z.drawImage(base.canvas, 0, 0, base.canvas.width / dpr, base.canvas.height / dpr);
+            const sheen = z.createLinearGradient(l, t, l + w * 0.7, t + h);
+            const shiny = rand() > 0.48;
+            sheen.addColorStop(0, shiny ? "#b6c5e336" : "#ff2e5638");
+            sheen.addColorStop(0.42, "#bd486509");
+            sheen.addColorStop(1, "#02020b44");
+            z.fillStyle = sheen;
+            z.fillRect(l, t, w, h);
+            z.restore();
+            z.lineWidth = 1.2;
+            z.strokeStyle = shiny ? "#c2cad8a8" : "#ff3c65c9";
+            z.stroke();
+            path(z, [pts[0], pts[1]]);
+            z.strokeStyle = "#ffdbdebf";
+            z.lineWidth = 0.72;
+            z.stroke();
+            piece.style.transformOrigin = u - l + "px " + (v - t) + "px";
+            const a = Math.atan2(v - Y, u - X) + range(-0.2, 0.2),
+              r = Math.hypot(u - X, v - Y) / D;
+            const speed = range(0.63, 1.08),
+              rise = range(0.05, 0.24),
+              depth = D * range(0.08, 0.58);
+            const vx = Math.cos(a) * W * speed,
+              vy = (Math.sin(a) * speed - rise) * H;
+            const pitch = range(-148, 148),
+              yaw = range(-173, 173),
+              spin = range(-86, 86);
+            const start = 566 + range(0, 65) + r * 185,
+              duration = range(850, 1130);
+
+            const keys = [];
+            for (let k = 0; k <= 12; k++) {
+              const p = k / 12,
+                q = (1.18 - 0.18 * p) * p;
+              const x = vx * q,
+                y = vy * q + H * 0.39 * p * p;
+              keys.push({
+                transform:
+                  "translate3d(" +
+                  x +
+                  "px," +
+                  y +
+                  "px," +
+                  depth * q +
+                  "px) rotateZ(" +
+                  spin * p +
+                  "deg) rotateX(" +
+                  pitch * q +
+                  "deg) rotateY(" +
+                  yaw * q +
+                  "deg)",
+              });
+            }
+            const end = start + duration;
+            const at = (ms) => (ms - 508) / (end - 508);
+            keys.forEach((step, k) => {
+              step.offset = k === 12 ? 1 : at(start + (duration * k) / 12);
+            });
+            keys[0].opacity = 1;
+            keys[6].opacity = 1;
+            keys[12].opacity = 0;
+            keys.unshift(
+              { transform: keys[0].transform, offset: 0, opacity: 0 },
+              { transform: keys[0].transform, offset: at(Math.min(start, 573)), opacity: 1 },
+            );
+            effect(piece, keys, 508, end - 508);
+          }
+          for (let j = 0; j < 42; j++) {
+            const glint = document.createElement("i"),
+              a = range(0, 6.283),
+              d = range(0.14, 0.65);
+            frame.append(glint);
+            const x = W * d * Math.cos(a),
+              y = H * d * Math.sin(a);
+            const trajectory = [0, 0.16, 0.5, 1].map((q) => ({
+              offset: q,
+              opacity: q === 0 || q === 1 ? 0 : 1 - q * 0.48,
+              transform:
+                "translate3d(" +
+                x * q +
+                "px," +
+                (y * q + q * q * H * 0.18) +
+                "px,0) rotate(" +
+                (q * 360 + a * 60) +
+                "deg) scale(" +
+                (0.45 + q) +
+                ")",
+            }));
+            effect(glint, trajectory, range(500, 670), range(620, 980));
+          }
+          // Commit every animation on the same browser frame.
+          requestAnimationFrame(() => {
+            if (!frame.isConnected) return;
+            frame.style.background = "none";
+            for (const [node, keys, options] of schedule) node.animate(keys, options);
+            const page = document.querySelector("header .intro");
+            profileIn = page.animate(
+              [
+                { opacity: 0.1, transform: "scale(.91)" },
+                { opacity: 1, transform: "scale(1)" },
+              ],
+              { delay: 600, duration: 850, easing: "cubic-bezier(.16,.8,.22,1)", fill: "backwards" },
+            );
+            frame.animate([{ opacity: 1 }, { opacity: 0 }], {
+              delay: 1680,
+              duration: 190,
+              fill: "forwards",
+            }).onfinish = done;
+          });
+        } catch (error) {
+          done();
+        }
+      }
+      revealPortfolio();
+    </script>
+  </body>
 </html>
